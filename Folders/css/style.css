@@ -587,6 +587,13 @@ form#contact-form { display: grid; gap: 16px; }
 .mbody .prose { margin-top: 18px; }
 .mbody h3 { font-size: .95rem; font-weight: 700; margin: 22px 0 10px; }
 .mbody__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+/* Daftar repositori kode di jendela proyek */
+.repos { display: grid; gap: 8px; }
+.repos a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-sm, 12px);
+  font-size: .9rem; line-height: 1.35; color: var(--text); transition: border-color .2s, background-color .2s; }
+.repos a:hover, .repos a:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
+.repos svg { flex: none; color: var(--accent); }
+.repos span { min-width: 0; overflow-wrap: anywhere; }
 .hl { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px; margin-top: 20px; }
 .hl li { min-width: 0; padding: 12px; background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-sm); }
 .hl strong { display: block; font-family: var(--font-display); font-size: 1.15rem; line-height: 1.15; letter-spacing: -.02em; color: var(--accent); white-space: nowrap; }

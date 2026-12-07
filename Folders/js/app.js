@@ -325,6 +325,11 @@
     empty.hidden = list.length > 0;
   }
 
+  /* Deskripsi panjang boleh dipecah jadi paragraf dengan baris kosong ("\n\n") di data.js */
+  function descParagraphs(text) {
+    return String(text).split(/\n\s*\n/).map(function (t) { return '<p>' + esc(t.trim()) + '</p>'; }).join('');
+  }
+
   function openProject(id, trigger) {
     var p = S.projects.filter(function (x) { return x.id === id; })[0];
     if (!p) return;
@@ -335,16 +340,21 @@
     var hl = (p.highlights || []).map(function (h) {
       return '<li><strong>' + esc(tr(h.value)) + '</strong><span>' + esc(tr(h.label)) + '</span></li>';
     }).join('');
+    // Daftar repositori tambahan (links.repos), untuk proyek dengan banyak repo
+    var repos = ((p.links && p.links.repos) || []).map(function (r) {
+      return '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + icon('github', 18) + '<span>' + esc(tr(r.label)) + '</span></a></li>';
+    }).join('');
     openModal(
       '<div class="mbody mbody--split">' +
         '<div class="mbody__img"><img src="' + esc(p.cover) + '" alt=""></div>' +
         '<div class="mbody__text">' +
           '<h2 id="m-title">' + esc(tr(p.title)) + '</h2>' +
           '<div class="mbody__meta"><span class="tag">' + esc(ui('portfolio.' + p.category)) + '</span><span>' + esc(tr(t.name)) + '</span><span>' + esc(ui('portfolio.year')) + ' ' + p.year + '</span></div>' +
-          '<div class="prose"><p>' + esc(tr(p.description)) + '</p></div>' +
+          '<div class="prose">' + descParagraphs(tr(p.description)) + '</div>' +
           (hl ? '<ul class="hl">' + hl + '</ul>' : '') +
           '<h3>' + esc(tr(t.toolsLabel)) + '</h3>' +
           '<ul class="chips chips--static">' + p.tech.map(function (t) { return '<li class="chip">' + esc(t) + '</li>'; }).join('') + '</ul>' +
+          (repos ? '<h3>' + esc(ui('portfolio.repos')) + '</h3><ul class="repos">' + repos + '</ul>' : '') +
           (links ? '<div class="mbody__actions">' + links + '</div>' : '') +
         '</div>' +
       '</div>', trigger);

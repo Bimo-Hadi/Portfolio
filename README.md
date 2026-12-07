@@ -70,12 +70,18 @@ title: { id: "Judul Indonesia", en: "English title" }
   cover: "Folders/assets/img/covers/my-project.svg",
   title:       { id: "...", en: "..." },
   summary:     { id: "...", en: "..." },   // one line, shown on the card
-  description: { id: "...", en: "..." },   // shown in the detail window
+  description: { id: "...", en: "..." },   // shown in the detail window; use "\n\n" to split paragraphs
   highlights: [                  // optional: a few numbers shown as small stat boxes (three fit best)
     { value: { id: "0,85", en: "0.85" }, label: { id: "Akurasi", en: "Accuracy" } }
   ],
   tech: ["Python", "FastAPI"],   // shown as "Technologies" (Programming) or "Methods" (Wet Lab)
-  links: { repo: "https://github.com/...", demo: "https://..." }   // both optional
+  links: {                       // all optional
+    repo: "https://github.com/...",            // one button: "View code"
+    demo: "https://...",                       // one button: "View demo"
+    repos: [                                   // or a list, for projects with several repositories
+      { label: "owner/repo-name", url: "https://github.com/owner/repo-name" }
+    ]
+  }
 }
 ```
 

@@ -42,13 +42,13 @@ window.SITE = {
         en: "I'm Bimo, a seventh-semester Biology student at the Faculty of Mathematics and Natural Sciences, Universitas Indonesia (GPA 3.60/4.00), interested in stem cell R&D and bioinformatics. I have more than two years of laboratory experience, mostly in cell and molecular biology, and I build coding projects in bioinformatics and AI." },
       { id: "Di sisi wet lab, saya magang Quality Control di PT Prodia Stem Cell (ProSTEM) pada Januari–Agustus 2026: mengoperasikan flow cytometry, menjalankan uji validasi untuk sertifikasi BPOM (mikoplasma, BCA, diferensiasi), memantau pertumbuhan mikroba, dan membantu tim riset dengan kultur sel serta ELISA, CCK-8, dan MTT. Saya juga asisten praktikum Genetika (2025) dan Biologi Molekuler (2026) di Biologi UI.",
         en: "On the wet-lab side, I did a Quality Control internship at PT Prodia Stem Cell (ProSTEM) from January to August 2026: operating flow cytometry, running validation tests for BPOM certification (mycoplasma, BCA, differentiation), monitoring microbial growth, and helping the research team with cell culture, ELISA, CCK-8, and MTT. I have also been a lab teaching assistant for Genetics (2025) and Molecular Biology (2026) at Biology UI." },
-      { id: "Di sisi komputasi, saya menganalisis RNA-seq dengan R dan Bioconductor, mengerjakan analisis sekuens dan filogenetika, dan membangun prototipe AI untuk triase USG payudara pada kompetisi studi kasus ASBE UI 2026. Saya juga pernah menjadi relawan di komunitas bioinformatika OmicsLite. Saya terbuka untuk proyek freelance dan pekerjaan di laboratorium molekuler-sel.",
-        en: "On the computational side, I analyse RNA-seq data with R and Bioconductor, work on sequence analysis and phylogenetics, and built an AI prototype for breast ultrasound triage for the ASBE UI 2026 case competition. I also volunteered with the OmicsLite bioinformatics community. I'm open to freelance projects and cell-molecular lab work." }
+      { id: "Di sisi komputasi, saya menganalisis RNA-seq dengan R dan Bioconductor, mengerjakan analisis sekuens dan filogenetika, dan membangun prototipe AI untuk triase USG payudara pada workshop dan kompetisi studi kasus ASBE UI 2026. Saya juga pernah menjadi relawan di komunitas bioinformatika OmicsLite. Saya terbuka untuk proyek freelance dan pekerjaan di laboratorium molekuler-sel.",
+        en: "On the computational side, I analyse RNA-seq data with R and Bioconductor, work on sequence analysis and phylogenetics, and built an AI prototype for breast ultrasound triage at the ASBE UI 2026 workshop and case competition. I also volunteered with the OmicsLite bioinformatics community. I'm open to freelance projects and cell-molecular lab work." }
     ],
     stats: [
       { value: 2,   suffix: "+", label: { id: "Tahun pengalaman laboratorium",              en: "Years of lab experience" } },
       { value: 6,   suffix: "+", label: { id: "Penghargaan tingkat fakultas dan nasional",  en: "Faculty and national-level awards" } },
-      { value: 17,  suffix: "+", label: { id: "Organisasi aktif",                           en: "Active organizations" } },
+      { value: 15,  suffix: "+", label: { id: "Organisasi aktif",                           en: "Active organizations" } },
       { value: 400, suffix: "+", label: { id: "Peserta program OmicsLite",                  en: "OmicsLite program participants" } }
     ]
   },
@@ -89,13 +89,14 @@ window.SITE = {
 
   /* Alat, perangkat lunak, dan instrumen yang dipakai, per bidang */
   stack: {
-    programming: ["Python", "scikit-learn", "TensorFlow / Keras", "FastAPI", "R / Bioconductor", "DESeq2",
-                  "SQL", "Bash", "Git & GitHub", "Google Colab", "Excel (pivot table)", "BLAST", "MEGA",
-                  "MAUVE", "Primer3", "antiSMASH", "g:Profiler", "KEGG", "TYGS", "Proksee",
-                  "HTML, CSS, JavaScript"],
+    programming: ["Python", "pandas", "scikit-learn", "TensorFlow / Keras", "FastAPI", "R / Bioconductor", "DESeq2",
+                  "Tidyverse", "Nextflow", "Snakemake", "FastQC / MultiQC", "SQL", "MySQL", "Bash", "Git & GitHub",
+                  "Google Colab", "Galaxy", "Excel (pivot table)", "BLAST", "MEGA", "MAUVE", "BioEdit", "Primer3",
+                  "FastPCR", "SnapGene", "PyRx", "antiSMASH", "g:Profiler", "KEGG", "TYGS", "Proksee", "Graphviz",
+                  "MATLAB", "HTML, CSS, JavaScript"],
     wetlab: ["Flow cytometry", "ELISA", "CCK-8 / MTT", "BCA assay", "PCR", "Gel electrophoresis", "SDS-PAGE",
              "NanoDrop", "Column chromatography", "RP-HPLC", "TFF (UF/DF)", "TrueCut Cas9", "CRISPRMAX",
-             "DAPI / PI staining", "TLC"]
+             "DAPI / PI staining", "TLC", "MycoAlert", "Qubit", "Endotoxin test", "Cryopreservation"]
   },
 
   education: [
@@ -117,7 +118,7 @@ window.SITE = {
     { track: "programming",
       period: { id: "Nov 2026", en: "Nov 2026" },
       title: { id: "Pengembang AI/ML: triase USG payudara", en: "AI/ML Developer: breast ultrasound triage" },
-      org: "ASBE UI Mini Study Case Competition 2026 (kasus RS Beeonic)",
+      org: { id: "ASBE UI Workshop dan Mini Study Case Competition 2026 (kasus RS Beeonic)", en: "ASBE UI Workshop and Mini Study Case Competition 2026 (RS Beeonic case)" },
       text: { id: "Membangun pengklasifikasi USG payudara (normal, benign, malignant) berbasis EfficientNet-B0, lengkap dengan API FastAPI dan antarmuka web untuk daftar kerja radiolog. Sistem akhir berupa ensemble tiga model dengan flip test-time augmentation dan ambang malignant yang disetel pada data validasi.",
               en: "Built a breast ultrasound classifier (normal, benign, malignant) on EfficientNet-B0, with a FastAPI service and a web interface for a radiologist worklist. The final system is an ensemble of three models with flip test-time augmentation and a malignant threshold tuned on validation data." },
       tags: ["Python", "TensorFlow / Keras", "FastAPI"] },
@@ -134,8 +135,8 @@ window.SITE = {
       period: { id: "Des 2025 – Mar 2026", en: "Dec 2025 – Mar 2026" },
       title: { id: "Relawan, Divisi Riset dan Kurikulum", en: "Volunteer, Research and Curriculum Division" },
       org: { id: "OmicsLite · komunitas bioinformatika (jarak jauh)", en: "OmicsLite · bioinformatics community (remote)" },
-      text: { id: "Meriset basis data bioinformatika, menyusun kerangka belajar berbasis proyek, dan membuat materi belajar singkat di GitHub (R) untuk 400+ peserta. Merancang modul pelatihan RNA-seq virus dengue; survei sebelum dan sesudah pelatihan menunjukkan peningkatan proporsi peserta yang melaporkan tingkat pemahaman “paham” (hingga 50% dari seluruh peserta).",
-              en: "Researched bioinformatics databases, developed a project-based learning framework, and produced concise learning materials on GitHub (R) for 400+ participants. Designed an RNA-seq training module on dengue virus; surveys before and after the training showed a higher share of participants reporting an “understood” level of knowledge (up to 50% of participants)." },
+      text: { id: "Meriset basis data bioinformatika, menyusun kerangka belajar berbasis proyek, dan membuat materi belajar singkat di GitHub (R) untuk 400+ peserta. Merancang modul pelatihan RNA-seq virus dengue; survei sebelum dan sesudah pelatihan menunjukkan peningkatan proporsi peserta yang melaporkan tingkat pemahaman “paham” (hingga 50% dari seluruh peserta). Pada Bioinformatics Research Starter Program (BRSP) #1 yang diikuti 424 peserta, saya juga ikut menyusun modul, terutama Modul 3 bersama satu rekan, dan membantu modul lain.",
+              en: "Researched bioinformatics databases, developed a project-based learning framework, and produced concise learning materials on GitHub (R) for 400+ participants. Designed an RNA-seq training module on dengue virus; surveys before and after the training showed a higher share of participants reporting an “understood” level of knowledge (up to 50% of participants). In the Bioinformatics Research Starter Program (BRSP) #1, which had 424 participants, I also helped build the modules, mainly Module 3 with a partner, and assisted with the other modules." },
       tags: ["R", "RNA-seq", "GitHub"] },
 
     { track: "programming",
@@ -175,9 +176,9 @@ window.SITE = {
       period: { id: "Jan – Agu 2026", en: "Jan – Aug 2026" },
       title: { id: "Magang Quality Control", en: "Quality Control Intern" },
       org: { id: "PT Prodia Stem Cell (ProSTEM), Jakarta Pusat", en: "PT Prodia Stem Cell (ProSTEM), Central Jakarta" },
-      text: { id: "Mengoperasikan flow cytometry untuk uji sitokin produk bebas sel, uji CD34, dan imunofenotipe (4 bulan), menjalankan uji validasi untuk sertifikasi BPOM (mikoplasma, BCA, diferensiasi, pemantauan kultur sel setelah produksi), dan memantau pertumbuhan mikroba setiap hari. Untuk tim riset, mengerjakan kultur sel (thawing, seeding, penggantian medium, panen), membuat 10+ stok cryovial, dan membantu ELISA, CCK-8, MTT, serta pewarnaan DAPI/PI.",
-              en: "Operated flow cytometry for the cytokine test on a cell-free product, the CD34 test, and immunophenotyping (4 months), ran validation tests for BPOM certification (mycoplasma, BCA, differentiation, post-production cell culture monitoring), and monitored microbial growth daily. For the research team, handled cell culture (thawing, seeding, medium change, harvest), prepared 10+ cryovial stocks, and assisted with ELISA, CCK-8, MTT, and DAPI/PI staining." },
-      tags: ["Flow cytometry", "Mycoplasma", "BCA assay", "Cell culture", "ELISA", "CCK-8 / MTT"] },
+      text: { id: "Mengoperasikan flow cytometry untuk uji sitokin produk bebas sel, uji CD34, dan imunofenotipe (4 bulan), menjalankan uji validasi untuk sertifikasi BPOM (mikoplasma, BCA, diferensiasi, pemantauan kultur sel setelah produksi), memantau pertumbuhan mikroba setiap hari, dan terlibat dalam uji mikoplasma dan endotoksin. Membantu validasi metode QC lain (sitokin, imunofenotipe, Qubit, sterilitas dan uji GPT) dan menyiapkan 168 stok cryovial kontrol positif Bacillus cereus. Untuk tim riset, mengerjakan kultur sel (thawing, seeding, penggantian medium, panen), penyiapan medium, kriopreservasi, dan 10+ stok cryovial, serta membantu ELISA, CCK-8, MTT, dan pewarnaan DAPI/PI.",
+              en: "Operated flow cytometry for the cytokine test on a cell-free product, the CD34 test, and immunophenotyping (4 months), ran validation tests for BPOM certification (mycoplasma, BCA, differentiation, post-production cell culture monitoring), monitored microbial growth daily, and took part in the mycoplasma and endotoxin tests. Assisted with other QC method validations (cytokine, immunophenotyping, Qubit, sterility and GPT) and prepared 168 cryovial stocks of the Bacillus cereus positive control. For the research team, handled cell culture (thawing, seeding, medium change, harvest), medium preparation, cryopreservation, and 10+ cryovial stocks, and assisted with ELISA, CCK-8, MTT, and DAPI/PI staining." },
+      tags: ["Flow cytometry", "Mycoplasma", "Endotoxin", "BCA assay", "Method validation", "Cell culture", "ELISA", "CCK-8 / MTT"] },
 
     { track: "wetlab",
       period: { id: "Okt – Des 2026", en: "Oct – Dec 2026" },
@@ -226,9 +227,10 @@ window.SITE = {
       { id: "Transfer learning dan fine-tuning",                  en: "Transfer learning and fine-tuning" },
       { id: "Ensemble model dan penyetelan ambang",               en: "Model ensembling and threshold tuning" },
       { id: "API model (FastAPI) dan antarmuka web",              en: "Model APIs (FastAPI) and web interfaces" },
-      { id: "Python (NumPy, Matplotlib, Seaborn, scikit-learn)",  en: "Python (NumPy, Matplotlib, Seaborn, scikit-learn)" },
+      { id: "Python (NumPy, pandas, Matplotlib, Seaborn, scikit-learn)",  en: "Python (NumPy, pandas, Matplotlib, Seaborn, scikit-learn)" },
       { id: "R dan Bioconductor",                                 en: "R and Bioconductor" },
       { id: "Bash dan SQL (analisis data)",                       en: "Bash and SQL (data analysis)" },
+      { id: "Pipeline bioinformatika (Nextflow, Snakemake)",      en: "Bioinformatics pipelines (Nextflow, Snakemake)" },
       { id: "Analisis RNA-seq dan ekspresi diferensial",          en: "RNA-seq and differential expression analysis" },
       { id: "Analisis jalur dan pengayaan fungsi",                en: "Pathway and functional enrichment analysis" },
       { id: "Analisis sekuens dan filogenetika",                  en: "Sequence analysis and phylogenetics" },
@@ -239,6 +241,7 @@ window.SITE = {
       { id: "Penanganan MSC: thawing, subkultur, panen",          en: "MSC handling: thawing, passaging, harvesting" },
       { id: "Sitometri alir dan imunofenotipe",                   en: "Flow cytometry and immunophenotyping" },
       { id: "Uji mikoplasma, BCA, dan diferensiasi",              en: "Mycoplasma, BCA, and differentiation assays" },
+      { id: "Uji endotoksin dan bantuan validasi metode QC",      en: "Endotoxin test and QC method validation support" },
       { id: "Pemantauan sterilitas dan pertumbuhan mikroba",      en: "Sterility and microbial growth monitoring" },
       { id: "ELISA, CCK-8, MTT, dan pewarnaan DAPI/PI",           en: "ELISA, CCK-8, MTT, and DAPI/PI staining" },
       { id: "Isolasi DNA, RNA, dan protein; PCR",                 en: "DNA, RNA, and protein isolation; PCR" },
@@ -289,14 +292,14 @@ window.SITE = {
 
   /* by = pihak yang tertera di sertifikat atau penyelenggara. */
   awards: [
-    { year: "2026", title: { id: "Finalis Mahasiswa Berprestasi (MAPRES 2026)", en: "Finalist, Outstanding Student of the Year (MAPRES 2026)" },
-      by: { id: "Dekan FMIPA", en: "Dean of Faculty MIPA" } },
     { year: "2025", title: { id: "Finalis Olimpiade Biologi Nasional (ONMIPA 2025)", en: "Finalist, National Biology Olympiad (ONMIPA 2025)" },
       by: "Kemendikti" },
     { year: "2025", title: { id: "Finalis PKM-GFT (OIM MIPA 2025)", en: "Finalist, PKM-GFT (OIM MIPA 2025)" },
       by: { id: "Ketua BEM FMIPA UI", en: "Head of BEM FMIPA UI" } },
     { year: "2025", title: { id: "Finalis Lomba Esai Berpikir Kritis (UNESA 2025)", en: "Finalist, Critical Thinking Essay Competition (UNESA 2025)" },
       by: { id: "Pembina SMARTVATION", en: "Advisor of SMARTVATION" } },
+    { year: "2025", title: { id: "Finalis Mahasiswa Berprestasi kategori Sosial dan Lingkungan (MAPRES 2025)", en: "Finalist, Outstanding Student, Social and Environment Category (MAPRES 2025)" },
+      by: { id: "Dekan FMIPA", en: "Dean of Faculty MIPA" } },
     { year: "2025", title: { id: "Juara 1 Lomba Esai Berpikir Kritis (OIM MIPA 2025)", en: "1st place, Critical Thinking Essay Competition (OIM MIPA 2025)" },
       by: { id: "Ketua BEM FMIPA UI", en: "Head of BEM FMIPA UI" } },
     { year: "2024", title: { id: "Juara 2 Lomba Esai Berpikir Kritis (OIM MIPA 2024)", en: "2nd place, Critical Thinking Essay Competition (OIM MIPA 2024)" },
@@ -317,7 +320,7 @@ window.SITE = {
 
   languages: [
     { name: { id: "Bahasa Inggris", en: "English" },
-      level: { id: "EPT UI 587/677 (setara TOEFL ITP)", en: "EPT UI 587/677 (TOEFL ITP equivalent)" } },
+      level: { id: "EPT UI 587 (setara TOEFL ITP)", en: "EPT UI 587 (TOEFL ITP equivalent)" } },
     { name: { id: "Bahasa Indonesia", en: "Indonesian" },
       level: { id: "UKBI: Sangat Unggul", en: "UKBI: Sangat Unggul" } }
   ],
@@ -331,8 +334,8 @@ window.SITE = {
       title: { id: "Triase USG Payudara (BUSI Detection)", en: "Breast Ultrasound Triage (BUSI Detection)" },
       summary: { id: "AI yang memilah USG payudara menjadi benign, malignant, atau normal agar kasus yang dicurigai ganas naik ke atas daftar kerja radiolog.",
                  en: "AI that sorts breast ultrasound scans into benign, malignant, or normal so suspected malignant cases rise to the top of the radiologist's worklist." },
-      description: { id: "Dibuat untuk kasus RS Beeonic pada ASBE UI Mini Study Case Competition 2026. Model memakai EfficientNet-B0 berbobot ImageNet yang dilatih dua tahap (kepala klasifikasi, lalu fine-tuning), ditambah dekoder segmentasi lesi yang hanya dipakai saat pelatihan. Sistem akhirnya adalah ensemble tiga model dengan flip test-time augmentation dan ambang malignant yang disetel pada data validasi. Model dilayani lewat FastAPI (satu permintaan bisa memilah hingga 20 gambar) dan antarmuka web dengan daftar kerja terurut, overlay lesi, serta ekspor CSV. Ini alat bantu keputusan, bukan diagnosis: radiolog tetap memeriksa setiap gambar. Data berasal dari satu sumber (dataset BUSI), angka diukur pada 117 gambar uji sehingga selang kepercayaannya lebar, dan hasilnya perlu dikonfirmasi pada data rumah sakit.",
-                      en: "Built for the RS Beeonic case at the ASBE UI Mini Study Case Competition 2026. The model is an ImageNet-pretrained EfficientNet-B0 trained in two stages (classification head, then fine-tuning), plus a lesion-segmentation decoder used only during training. The final system is an ensemble of three models with flip test-time augmentation and a malignant threshold tuned on the validation set. It is served through FastAPI (one request can sort up to 20 images) and a web interface with a sorted worklist, lesion overlay, and CSV export. It is decision support, not a diagnosis: a radiologist still reviews every image. The data comes from a single source (the BUSI dataset), the numbers are measured on 117 test images so confidence intervals are wide, and the results need confirming on hospital data." },
+      description: { id: "Dibuat untuk kasus RS Beeonic pada ASBE UI Workshop dan Mini Study Case Competition 2026. Model memakai EfficientNet-B0 berbobot ImageNet yang dilatih dua tahap (kepala klasifikasi, lalu fine-tuning), ditambah dekoder segmentasi lesi yang hanya dipakai saat pelatihan. Sistem akhirnya adalah ensemble tiga model dengan flip test-time augmentation dan ambang malignant yang disetel pada data validasi. Model dilayani lewat FastAPI (satu permintaan bisa memilah hingga 20 gambar) dan antarmuka web dengan daftar kerja terurut, overlay lesi, serta ekspor CSV. Ini alat bantu keputusan, bukan diagnosis: radiolog tetap memeriksa setiap gambar. Data berasal dari satu sumber (dataset BUSI), angka diukur pada 117 gambar uji sehingga selang kepercayaannya lebar, dan hasilnya perlu dikonfirmasi pada data rumah sakit.",
+                      en: "Built for the RS Beeonic case at the ASBE UI Workshop and Mini Study Case Competition 2026. The model is an ImageNet-pretrained EfficientNet-B0 trained in two stages (classification head, then fine-tuning), plus a lesion-segmentation decoder used only during training. The final system is an ensemble of three models with flip test-time augmentation and a malignant threshold tuned on the validation set. It is served through FastAPI (one request can sort up to 20 images) and a web interface with a sorted worklist, lesion overlay, and CSV export. It is decision support, not a diagnosis: a radiologist still reviews every image. The data comes from a single source (the BUSI dataset), the numbers are measured on 117 test images so confidence intervals are wide, and the results need confirming on hospital data." },
       highlights: [
         { value: { id: "0,846", en: "0.846" }, label: { id: "Akurasi (data uji)", en: "Test accuracy" } },
         { value: { id: "0,806", en: "0.806" }, label: { id: "Recall malignant", en: "Malignant recall" } },
@@ -354,10 +357,12 @@ window.SITE = {
       title: { id: "Modul Pelatihan RNA-seq Virus Dengue (OmicsLite)", en: "Dengue Virus RNA-seq Training Module (OmicsLite)" },
       summary: { id: "Modul pelatihan transkriptomik untuk komunitas bioinformatika OmicsLite, dengan survei sebelum dan sesudah pelatihan.",
                  en: "A transcriptomics training module for the OmicsLite bioinformatics community, with surveys before and after the training." },
-      description: { id: "Dibuat sebagai relawan Divisi Riset dan Kurikulum komunitas bioinformatika OmicsLite (Des 2025 – Mar 2026). Saya meriset basis data bioinformatika, menyusun kerangka belajar bioinformatika berbasis proyek, dan membuat materi belajar singkat yang mudah diakses di GitHub (R) untuk 400+ peserta. Untuk pelatihan riset translasional, saya merancang modul RNA-seq virus dengue. Survei sebelum dan sesudah pelatihan menunjukkan peningkatan proporsi peserta yang melaporkan tingkat pemahaman “paham” tentang proyek transkriptomik (hingga 50% dari seluruh peserta).",
-                      en: "Made as a volunteer in the Research and Curriculum Division of the OmicsLite bioinformatics community (Dec 2025 – Mar 2026). I researched bioinformatics databases, developed a project-based bioinformatics learning framework, and produced concise, accessible learning materials on GitHub (R) for 400+ participants. For translational research training, I designed an RNA-seq module on dengue virus. Surveys before and after the training showed a higher share of participants reporting an “understood” level of knowledge about transcriptomics projects (up to 50% of participants)." },
+      description: { id: "Dibuat sebagai relawan Divisi Riset dan Kurikulum komunitas bioinformatika OmicsLite (Des 2025 – Mar 2026). Saya meriset basis data bioinformatika, menyusun kerangka belajar bioinformatika berbasis proyek, dan membuat materi belajar singkat yang mudah diakses di GitHub (R) untuk 400+ peserta. Untuk pelatihan riset translasional, saya merancang modul RNA-seq virus dengue. Survei sebelum dan sesudah pelatihan menunjukkan peningkatan proporsi peserta yang melaporkan tingkat pemahaman “paham” tentang proyek transkriptomik (hingga 50% dari seluruh peserta).\n\nProgram yang dilayani adalah Bioinformatics Research Starter Program (BRSP) #1 dengan topik transkriptomik dan analisis ekspresi gen diferensial. Hasil divisi kami berupa modul, video tutorial, tugas dan kuis di Google Classroom, serta versi belajar mandiri (self-paced). Dalam pembuatan modul saya berkontribusi terutama pada Modul 3 bersama satu rekan dan membantu modul lain.\n\nBRSP #1 diikuti 424 peserta dari 54 kampus dalam negeri, 7 kampus luar negeri, 56 program studi, dan 8 perusahaan atau badan lainnya.",
+                      en: "Made as a volunteer in the Research and Curriculum Division of the OmicsLite bioinformatics community (Dec 2025 – Mar 2026). I researched bioinformatics databases, developed a project-based bioinformatics learning framework, and produced concise, accessible learning materials on GitHub (R) for 400+ participants. For translational research training, I designed an RNA-seq module on dengue virus. Surveys before and after the training showed a higher share of participants reporting an “understood” level of knowledge about transcriptomics projects (up to 50% of participants).\n\nThe program served was the Bioinformatics Research Starter Program (BRSP) #1, on transcriptomics and differential gene expression analysis. Our division delivered modules, tutorial videos, assignments and quizzes on Google Classroom, and a self-paced version. In building the modules I mainly contributed to Module 3 with a partner and assisted with the other modules.\n\nBRSP #1 had 424 participants from 54 domestic campuses, 7 overseas campuses, 56 study programs, and 8 companies or other institutions." },
       highlights: [
-        { value: "400+", label: { id: "Peserta program", en: "Program participants" } }
+        { value: "424", label: { id: "Peserta BRSP #1", en: "BRSP #1 participants" } },
+        { value: "54", label: { id: "Kampus dalam negeri", en: "Domestic campuses" } },
+        { value: "7", label: { id: "Kampus luar negeri", en: "Overseas campuses" } }
       ],
       tech: ["R", "RNA-seq", "GitHub"] },
 
@@ -372,7 +377,15 @@ window.SITE = {
         { value: "26", label: { id: "Pasien dengue (ND, DF, DHF)", en: "Dengue patients (ND, DF, DHF)" } },
         { value: "3", label: { id: "Dataset sekuens (BLAST)", en: "Sequence datasets (BLAST)" } }
       ],
-      tech: ["BLAST", "MAUVE", "GEO", "g:Profiler", "KEGG", "R", "Primer3", "BioEdit", "antiSMASH", "MEGA"] },
+      tech: ["BLAST", "MAUVE", "GEO", "g:Profiler", "KEGG", "R", "Primer3", "BioEdit", "antiSMASH", "MEGA"],
+      links: { repos: [
+        { label: "Bimomus/seqBLAST-Exclude", url: "https://github.com/Bimomus/seqBLAST-Exclude" },
+        { label: "Bimomus/Compare.Genome_Mitochondria-Chloroplast", url: "https://github.com/Bimomus/Compare.Genome_Mitochondria-Chloroplast" },
+        { label: "Bimomus/Dengue_DF-DHF-ND", url: "https://github.com/Bimomus/Dengue_DF-DHF-ND" },
+        { label: "Bimomus/Primer-BRCA1-Human", url: "https://github.com/Bimomus/Primer-BRCA1-Human" },
+        { label: "Bimomus/Kitasatospora-setae-KM-6054-antiSMASH8", url: "https://github.com/Bimomus/Kitasatospora-setae-KM-6054-antiSMASH8" },
+        { label: "Bimomus/phylogeny_some-microorganisms", url: "https://github.com/Bimomus/phylogeny_some-microorganisms" }
+      ] } },
 
     { id: "kidney-rnaseq", track: "programming", category: "bioinfo", year: 2025, cover: "Folders/assets/img/covers/rnaseq.svg",
       title: { id: "RNA-seq Fibrosis Ginjal dengan Bioconductor", en: "Kidney Fibrosis RNA-seq with Bioconductor" },
@@ -385,6 +398,15 @@ window.SITE = {
         { value: { id: "47.729", en: "47,729" }, label: { id: "Gen (ENSG)", en: "Genes (ENSG)" } }
       ],
       tech: ["R", "Bioconductor", "DESeq2", "Benjamini–Hochberg"] },
+
+    { id: "nextflow-training", track: "programming", category: "bioinfo", year: 2025, cover: "Folders/assets/img/covers/nextflow.svg",
+      title: { id: "Pipeline RNA-seq dengan Nextflow (latihan nf-training)", en: "RNA-seq Pipeline with Nextflow (nf-training exercise)" },
+      summary: { id: "Latihan Nextflow dari materi nf-training: indeks transkriptom, FastQC, kuantifikasi, dan laporan MultiQC.",
+                 en: "A Nextflow exercise from the nf-training material: transcriptome index, FastQC, quantification, and a MultiQC report." },
+      description: { id: "Latihan dari materi nf-training untuk mempelajari Nextflow. Pipeline membaca pasangan berkas bacaan (read pairs), membuat indeks dari transkriptom, menjalankan FastQC dan kuantifikasi, lalu menggabungkan hasilnya dalam satu laporan MultiQC. Pada Juni 2025 saya juga menyelesaikan lokakarya Nextflow for Beginners (Bioinformatics and Biodiversity Conference) dan kelas Nextflow Fundamental. Ini latihan belajar dengan data contoh, bukan analisis penelitian.",
+                      en: "An exercise from the nf-training material for learning Nextflow. The pipeline reads read pairs, builds an index from the transcriptome, runs FastQC and quantification, then combines the results in a single MultiQC report. In June 2025 I also completed the Nextflow for Beginners workshop (Bioinformatics and Biodiversity Conference) and the Nextflow Fundamental course. This is a learning exercise on sample data, not a research analysis." },
+      tech: ["Nextflow", "FastQC", "MultiQC", "RNA-seq quantification"],
+      links: { repo: "https://github.com/Bimomus/Train_Nextflow" } },
 
     { id: "house-price-ml", track: "programming", category: "data", year: 2025, cover: "Folders/assets/img/covers/houseprice.svg",
       title: { id: "Prediksi Harga Rumah dengan Python", en: "House Price Prediction with Python" },
@@ -408,13 +430,14 @@ window.SITE = {
       title: { id: "Magang Quality Control di PT Prodia Stem Cell", en: "Quality Control Internship at PT Prodia Stem Cell" },
       summary: { id: "Januari–Agustus 2026: uji QC produk sel punca, validasi untuk sertifikasi BPOM, dan dukungan untuk tim riset.",
                  en: "January to August 2026: QC testing of stem cell products, validation for BPOM certification, and support for the research team." },
-      description: { id: "Magang di PT Prodia Stem Cell (ProSTEM), Jakarta Pusat, pada Januari–Agustus 2026. Di bagian Quality Control saya mengoperasikan flow cytometry untuk uji sitokin produk bebas sel, uji CD34, dan imunofenotipe (4 bulan), menjalankan uji validasi reproduksibilitas untuk sertifikasi BPOM (uji mikoplasma, BCA, diferensiasi, dan pemantauan kultur sel setelah produksi), memantau pertumbuhan mikroba setiap hari, menggores kultur mikroba setiap minggu, dan mengarsipkan foto TSA/TSB. Di kegiatan riset saya membantu mengambil sampel dari cryostorage, mengerjakan kultur sel (thawing, seeding, penggantian medium, panen), membuat lebih dari 10 stok cryovial (NIH-3T3, hDPSC, polip, UC, dan sel tulang rawan), serta membantu ELISA, CCK-8, MTT, dan pewarnaan DAPI dan PI.",
-                      en: "An internship at PT Prodia Stem Cell (ProSTEM), Central Jakarta, from January to August 2026. In Quality Control I operated flow cytometry for the cytokine test on a cell-free product, the CD34 test, and immunophenotyping (4 months), ran reproducibility validation tests for BPOM certification (mycoplasma test, BCA assay, differentiation assay, and cell culture monitoring after production), monitored microbial growth every day, streaked microbial cultures weekly, and archived TSA/TSB photos. On the research side I helped retrieve samples from cryostorage, did cell culture work (thawing, seeding, medium change, harvest), prepared more than 10 cryovial stocks (NIH-3T3, hDPSC, polyp, UC, and cartilage cells), and assisted with ELISA, CCK-8, MTT, and DAPI and PI staining." },
+      description: { id: "Magang di PT Prodia Stem Cell (ProSTEM), Jakarta Pusat, pada Januari–Agustus 2026. Di bagian Quality Control saya mengoperasikan flow cytometry untuk uji sitokin produk bebas sel, uji CD34 (optimasi dan kontrol), dan imunofenotipe (4 bulan), menjalankan uji validasi reproduksibilitas untuk sertifikasi BPOM (uji mikoplasma, BCA, diferensiasi, dan pemantauan kultur sel setelah produksi), memantau pertumbuhan mikroba setiap hari (media agar, goresan kontrol positif, arsip foto TSA/TSB), serta terlibat dalam uji mikoplasma dan endotoksin.\n\nSaya juga membantu validasi metode QC lain (sitokin, imunofenotipe, protein total dengan Qubit, sterilitas dan uji GPT), menyiapkan 168 stok cryovial kontrol positif Bacillus cereus, mengalikuotkan reagen MycoAlert, substrat, dan kontrol mikoplasma, serta mengelola dokumen QC (laporan dan formulir pengujian, observasi plate kultur, formulir retain dan sterilitas, data validasi).\n\nDi kegiatan riset saya membantu mengambil sampel dari cryostorage, mengerjakan kultur sel (thawing, seeding, penggantian medium, panen), isolasi hDPSC dan diferensiasi sel (osteosit), penyiapan medium (GM, FM, HPL), kriopreservasi, membuat lebih dari 10 stok cryovial (NIH-3T3, hDPSC, polip, UC, dan sel tulang rawan), serta membantu ELISA, CCK-8, MTT, dan pewarnaan DAPI dan PI. Di kegiatan produksi saya membantu validasi media fill (prosedur dan pengemasan panen, kontrol positif dan sampel).",
+                      en: "An internship at PT Prodia Stem Cell (ProSTEM), Central Jakarta, from January to August 2026. In Quality Control I operated flow cytometry for the cytokine test on a cell-free product, the CD34 test (optimisation and controls), and immunophenotyping (4 months), ran reproducibility validation tests for BPOM certification (mycoplasma test, BCA assay, differentiation assay, and cell culture monitoring after production), monitored microbial growth every day (agar media, positive-control streaking, archived TSA/TSB photos), and took part in the mycoplasma and endotoxin tests.\n\nI also assisted with other QC method validations (cytokine, immunophenotyping, total protein by Qubit, sterility and GPT), prepared 168 cryovial stocks of the Bacillus cereus positive control, aliquoted MycoAlert reagent, substrate, and mycoplasma control, and handled QC documents (test reports and forms, culture plate observation, retain and sterility forms, validation data).\n\nOn the research side I helped retrieve samples from cryostorage, did cell culture work (thawing, seeding, medium change, harvest), hDPSC isolation and cell differentiation (osteocyte), medium preparation (GM, FM, HPL), cryopreservation, prepared more than 10 cryovial stocks (NIH-3T3, hDPSC, polyp, UC, and cartilage cells), and assisted with ELISA, CCK-8, MTT, and DAPI and PI staining. In production I assisted with media fill validation (procedure and packaging of the harvest, positive control and samples)." },
       highlights: [
         { value: "4", label: { id: "Bulan mengoperasikan flow cytometry", en: "Months operating flow cytometry" } },
-        { value: "10+", label: { id: "Stok cryovial dibuat", en: "Cryovial stocks prepared" } }
+        { value: "10+", label: { id: "Stok cryovial dibuat", en: "Cryovial stocks prepared" } },
+        { value: "168", label: { id: "Stok cryovial kontrol positif B. cereus", en: "B. cereus positive-control cryovial stocks" } }
       ],
-      tech: ["Flow cytometry", "Mycoplasma testing", "BCA assay", "Differentiation assay", "Microbial monitoring", "Cell culture", "ELISA", "CCK-8 / MTT"] },
+      tech: ["Flow cytometry", "Mycoplasma testing", "Endotoxin test", "BCA assay", "Differentiation assay", "Method validation", "Microbial monitoring", "Cell culture", "Cryopreservation", "ELISA", "CCK-8 / MTT"] },
 
     { id: "msc-culture", track: "wetlab", category: "cell", year: 2026, cover: "Folders/assets/img/covers/msc.svg",
       title: { id: "Kultur Sel Punca Mesenkimal (MSC)", en: "Mesenchymal Stem Cell (MSC) Culture" },
