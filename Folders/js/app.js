@@ -196,11 +196,22 @@
         ? '<ul class="timeline__tags">' + list.map(function (t) { return '<li class="mini">' + esc(tr(t)) + '</li>'; }).join('') + '</ul>'
         : '';
     }
+    /* Teks dengan penanda **tebal**: di-escape dulu, baru penandanya diubah jadi <strong> */
+    function rich(s) {
+      return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    }
+    /* Isi entri: daftar poin (points) bila ada, kalau tidak paragraf biasa (text) */
+    function body(x) {
+      if (x.points && x.points.length) {
+        return '<ul class="points">' + x.points.map(function (p) { return '<li>' + rich(tr(p)) + '</li>'; }).join('') + '</ul>';
+      }
+      return x.text ? '<p class="timeline__text">' + rich(tr(x.text)) + '</p>' : '';
+    }
     function tl(list) {
       return list.map(function (x) {
         return '<li><span class="timeline__period">' + esc(tr(x.period)) + '</span>' +
                '<h4>' + esc(tr(x.title)) + '</h4><p class="timeline__org">' + esc(tr(x.org)) + '</p>' +
-               '<p class="timeline__text">' + esc(tr(x.text)) + '</p>' + tags(x.tags) + '</li>';
+               body(x) + tags(x.tags) + '</li>';
       }).join('');
     }
     function head(t, text, id) {

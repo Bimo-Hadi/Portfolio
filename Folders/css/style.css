@@ -419,6 +419,18 @@ button.chip[aria-pressed="true"] { background: var(--accent); border-color: var(
 .timeline h4 { font-size: 1.05rem; font-weight: 700; line-height: 1.3; }
 .timeline__org { color: var(--muted); font-size: .9rem; margin-top: 2px; }
 .timeline p.timeline__text { margin-top: 8px; color: color-mix(in srgb, var(--text) 78%, var(--muted)); font-size: .93rem; max-width: 56ch; }
+/* Rincian pekerjaan berupa poin; angka dan bukti hasil ditebalkan lewat **...** di data.js */
+.points { display: grid; gap: 6px; margin-top: 8px; max-width: 58ch; }
+.points li {
+  position: relative; padding-left: 16px;
+  color: color-mix(in srgb, var(--text) 78%, var(--muted)); font-size: .93rem; line-height: 1.6;
+}
+.points li::before {
+  content: ""; position: absolute; left: 1px; top: .68em;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+}
+.points strong { font-weight: 700; color: var(--text); }
+.timeline p.timeline__text strong { font-weight: 700; color: var(--text); }
 
 .timeline__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .mini {
@@ -728,12 +740,23 @@ form#contact-form { display: grid; gap: 16px; }
   .page__title { font-size: 20pt; }
   .duo { grid-template-columns: minmax(0, 1fr); }
   .trackswitch, .toolbar { display: none !important; }
-  /* Daftar panjang boleh berpindah halaman di antara item; satu item tidak dipotong, judul tidak ditinggal sendirian */
-  .timeline > li, .entries li { break-inside: avoid; }
+  /* Daftar panjang boleh berpindah halaman di antara item. Entri boleh berlanjut ke halaman berikutnya di antara poin,
+     tetapi satu poin tidak dipotong dan judul entri selalu ikut poin pertamanya */
+  .entries li, .points li { break-inside: avoid; }
+  .timeline > li { break-inside: auto; }
+  .timeline__period, .timeline h4, .timeline__org { break-after: avoid; }
+  .timeline__tags { break-before: avoid; }
   .track { break-inside: auto; }
   .page__title, .block__title, .track__title { break-after: avoid; }
-  .timeline { gap: 12pt; }
+  .timeline { gap: 10pt; }
   .timeline p.timeline__text { max-width: none; }
+  .chips { gap: 4pt; }
+  .chip { padding: 2pt 8pt; font-size: 8.5pt; }
+  .timeline__tags { margin-top: 5pt; gap: 3pt; }
+  .mini { padding: 1pt 6pt; font-size: 7.5pt; }
+  .points { display: block; max-width: none; margin-top: 4pt; }
+  .points li { line-height: 1.4; }
+  .points li + li { margin-top: 1pt; }
   #block-recog { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24pt; }
-  .block { margin-top: 16pt; }
+  .block { margin-top: 12pt; }
 }

@@ -90,8 +90,15 @@ track. A new category needs a label in both languages in `Folders/js/i18n.js`, u
 `portfolio.<category>` (for example `portfolio.ai`). The categories in use are `ai`, `data`,
 `bioinfo`, and `web` for Programming, and `qc`, `cell`, `molecular`, and `bioprocess` for Wet Lab.
 
-**Experience.** Add an entry to `experience` with `track`, `period`, `title`, `org`, `text`, and
+**Experience.** Add an entry to `experience` with `track`, `period`, `title`, `org`, `points`, and
 optional `tags`. It appears in the matching timeline on the Resume page.
+
+`points` is a list of bullet points, each written as `{ id: "...", en: "..." }`. Wrap the numbers and
+results you want to stand out in double asterisks and they are shown in bold, for example
+`"Akurasi **0,846** pada **117** gambar uji"`. `organizations` and `education` entries use the same
+`points` field. An entry with a single paragraph `text: { id, en }` instead of `points` still works.
+Keep the figures to what your CV or other records can back up, since the bold parts are what a reader
+notices first.
 
 **Optional Resume blocks.** `organizations`, `awards`, `certifications`, and `languages` are each
 hidden when their list is empty (`[]`), so you can remove a block by emptying it.
