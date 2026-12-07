@@ -355,9 +355,25 @@
     var repos = ((p.links && p.links.repos) || []).map(function (r) {
       return '<li><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + icon('github', 18) + '<span>' + esc(tr(r.label)) + '</span></a></li>';
     }).join('');
+    // Galeri foto (opsional): p.gallery = [{ src, w, h, alt, caption }], dibuka lebih besar lewat lightbox
+    var shots = p.gallery || [];
+    var gal = shots.map(function (g) {
+      var size = g.w && g.h ? ' width="' + g.w + '" height="' + g.h + '"' : '';
+      return '<li class="gallery__item' + (g.wide ? ' gallery__item--wide' : '') + '"><figure>' +
+        '<button type="button" class="gallery__btn" aria-haspopup="dialog">' +
+          '<img src="' + esc(g.src) + '" alt="' + esc(g.alt ? tr(g.alt) : '') + '"' + size + ' loading="lazy" decoding="async">' +
+        '</button>' +
+        (g.caption ? '<figcaption>' + esc(tr(g.caption)) + '</figcaption>' : '') +
+      '</figure></li>';
+    }).join('');
+    var gcols = shots.length <= 1 ? 1 : (shots.length === 2 || shots.length === 4) ? 2 : 3;
+    // Sampul foto/gambar bisa dibuka lebih besar (lightbox); ilustrasi SVG tidak perlu
+    var coverImg = '<img src="' + esc(p.cover) + '" alt="' + esc(p.coverAlt ? tr(p.coverAlt) : '') + '">';
+    var cover = /\.svg(\?|#|$)/i.test(p.cover) ? coverImg :
+      '<button type="button" class="mbody__zoom" aria-haspopup="dialog">' + coverImg + '</button>';
     openModal(
       '<div class="mbody mbody--split">' +
-        '<div class="mbody__img"><img src="' + esc(p.cover) + '" alt=""></div>' +
+        '<div class="mbody__img">' + cover + '</div>' +
         '<div class="mbody__text">' +
           '<h2 id="m-title">' + esc(tr(p.title)) + '</h2>' +
           '<div class="mbody__meta"><span class="tag">' + esc(ui('portfolio.' + p.category)) + '</span><span>' + esc(tr(t.name)) + '</span><span>' + esc(ui('portfolio.year')) + ' ' + p.year + '</span></div>' +
@@ -368,7 +384,10 @@
           (repos ? '<h3>' + esc(ui('portfolio.repos')) + '</h3><ul class="repos">' + repos + '</ul>' : '') +
           (links ? '<div class="mbody__actions">' + links + '</div>' : '') +
         '</div>' +
-      '</div>', trigger);
+      '</div>' +
+      // Galeri di luar grid dua kolom, supaya gambar sampul yang sticky tidak menimpa foto saat modal di-scroll
+      (gal ? '<section class="mbody__gallery" aria-labelledby="m-gallery"><h3 id="m-gallery">' + esc(ui('portfolio.gallery')) + '</h3>' +
+             '<ul class="gallery gallery--c' + gcols + '">' + gal + '</ul></section>' : ''), trigger);
   }
 
   /* ---------- Blog ---------- */
@@ -452,6 +471,34 @@
   });
   modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
   $('#modal-close').addEventListener('click', closeModal);
+
+  /* ---------- Pratinjau foto (lightbox) untuk galeri proyek ---------- */
+  var lightbox = $('#lightbox');
+  var lbTrigger = null;
+  function openLightbox(btn) {
+    var img = btn.querySelector('img');
+    var cap = btn.parentNode.querySelector('figcaption');
+    lbTrigger = btn;
+    $('#lightbox-img').src = img.getAttribute('src');
+    $('#lightbox-img').alt = img.alt;
+    $('#lightbox-cap').textContent = cap ? cap.textContent : '';
+    $('#lightbox-cap').hidden = !cap;
+    lightbox.setAttribute('aria-label', img.alt);
+    if (typeof lightbox.showModal === 'function') lightbox.showModal();
+    else lightbox.setAttribute('open', '');
+  }
+  function closeLightbox() {
+    if (lightbox.open) lightbox.close();
+  }
+  lightbox.addEventListener('close', function () {
+    $('#lightbox-img').removeAttribute('src');
+    if (lbTrigger && document.contains(lbTrigger)) lbTrigger.focus();
+  });
+  lightbox.addEventListener('click', closeLightbox);
+  $('#modal-body').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.gallery__btn, .mbody__zoom') : null;
+    if (b) openLightbox(b);
+  });
 
   /* ---------- Kontak ---------- */
   function renderContact() {

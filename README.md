@@ -67,7 +67,8 @@ title: { id: "Judul Indonesia", en: "English title" }
   track: "programming",          // "programming" or "wetlab"
   category: "ai",                // groups projects inside the track (see below)
   year: 2026,
-  cover: "Folders/assets/img/covers/my-project.svg",
+  cover: "Folders/assets/img/photos/my-cover.jpg",   // your own photo or figure, or an SVG in img/covers/
+  coverAlt:    { id: "...", en: "..." },  // optional: describe the cover when it is a photo or figure
   title:       { id: "...", en: "..." },
   summary:     { id: "...", en: "..." },   // one line, shown on the card
   description: { id: "...", en: "..." },   // shown in the detail window; use "\n\n" to split paragraphs
@@ -81,7 +82,13 @@ title: { id: "Judul Indonesia", en: "English title" }
     repos: [                                   // or a list, for projects with several repositories
       { label: "owner/repo-name", url: "https://github.com/owner/repo-name" }
     ]
-  }
+  },
+  gallery: [                     // optional: photos or figures shown under the description
+    { src: "Folders/assets/img/photos/my-photo.jpg", w: 1400, h: 788,   // w and h: the file's pixel size
+      wide: true,                          // optional: spans the whole row (good for a long chromatogram)
+      alt:     { id: "...", en: "..." },   // what the picture shows, for screen readers
+      caption: { id: "...", en: "..." } }  // short line shown under the picture
+  ]
 }
 ```
 
@@ -106,9 +113,30 @@ Certificate ID numbers are intentionally not shown on the site.
 
 ### Cover images
 
-Project covers are SVG illustrations in `Folders/assets/img/covers/`, made at 1600 × 1000.
-You can replace any of them with a real photo or screenshot (JPG, PNG, or WebP) and update the
-project's `cover` path. Images are cropped with `object-fit: cover`, so other aspect ratios are safe.
+The Programming covers are SVG illustrations in `Folders/assets/img/covers/`, made at 1600 × 1000.
+The Wet Lab covers are real photos and figures in `Folders/assets/img/photos/`. You can replace any
+cover with a photo or screenshot (JPG, PNG, or WebP) and update the project's `cover` path.
+
+Cards and the detail window both show the cover at 16:10 and crop with `object-fit: cover`. For a
+photo or figure, crop or pad it to 16:10 yourself (for example 1200 × 750), so the important part
+is not cut off. A cover that is not an SVG can be clicked in the detail window to open the larger
+view, so give it a `coverAlt` that says what it shows.
+
+### Photos and the gallery
+
+Real photos live in `Folders/assets/img/photos/`. A project with a `gallery` shows its pictures in a
+"Gallery" block in the detail window, and a click opens a larger view (Esc, a click, or the close
+button returns to the project). Before adding a photo:
+
+- Resize it to about 1400 px on the long edge and save it as JPG (around 100 KB), so the page stays light.
+- Remove the metadata (EXIF can contain the location and the device). Exporting from an editor with
+  "strip metadata" on, or re-saving the image in Pillow without passing `exif`, does this.
+- Blur anything readable that should not be public, such as sample or lot codes, names on badges, and
+  faces. Say so in the caption (for example "labels blurred").
+- Write the `alt` and `caption` from what is visible in the picture, in both languages.
+- For a graph, gel, or chromatogram, check the axis labels and units before using it, and say in the
+  text where the data came from (your own run, data shared by the lab assistants, or trial data).
+  Only publish data you are allowed to share.
 
 ### Contact form
 
@@ -143,7 +171,7 @@ Portfolio/
 │  │  └─ app.js         ← logic
 │  ├─ assets/
 │  │  ├─ favicon.png, apple-touch-icon.png
-│  │  └─ img/           ← avatar.png, blog-*.jpg, covers/*.svg
+│  │  └─ img/           ← avatar.png, blog-*.jpg, covers/*.svg (Programming), photos/* (Wet Lab covers and gallery)
 │  └─ start.bat / start.sh
 └─ LICENSE
 ```

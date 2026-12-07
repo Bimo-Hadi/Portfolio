@@ -308,6 +308,17 @@
   </div>
 </dialog>
 
+<!-- Pratinjau foto besar (dibuka dari galeri di modal proyek) -->
+<dialog class="lightbox" id="lightbox">
+  <button class="modal__close lightbox__close" id="lightbox-close" type="button" data-i18n-aria="modal.close">
+    <svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-x"/></svg>
+  </button>
+  <figure class="lightbox__fig">
+    <img id="lightbox-img" alt="">
+    <figcaption id="lightbox-cap"></figcaption>
+  </figure>
+</dialog>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <noscript><p class="noscript">Website ini membutuhkan JavaScript untuk menampilkan konten. / This website needs JavaScript.</p></noscript>
