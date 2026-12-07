@@ -34,7 +34,7 @@
     lang: (savedLang === 'id' || savedLang === 'en') ? savedLang :
           (String(navigator.language || 'id').toLowerCase().indexOf('id') === 0 ? 'id' : 'en'),
     page: 'about',
-    pf: { cat: 'all', q: '' },
+    pf: { track: S.tracks[0].id, cat: 'all', q: '' },
     bl: { cat: 'all', q: '' },
     counted: false
   };
@@ -58,6 +58,10 @@
 
   function locale() { return state.lang === 'id' ? 'id-ID' : 'en-US'; }
   function fmtDate(iso, opts) {
+    // Boleh berupa teks dua bahasa {id, en}, mis. untuk "Tidak ingin disebutkan"
+    if (iso && typeof iso === 'object') return tr(iso);
+    // Bukan format YYYY-MM-DD: tampilkan apa adanya
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(iso))) return iso;
     var d = new Date(iso + 'T00:00:00');
     try { return new Intl.DateTimeFormat(locale(), opts).format(d); } catch (e) { return iso; }
   }
@@ -138,18 +142,34 @@
              '<div class="stats__label">' + esc(tr(s.label)) + '</div></li>';
     }).join('');
 
-    $('#about-services').innerHTML = S.services.map(function (s) {
-      return '<li><span class="services__icon">' + icon(s.icon, 22) + '</span><div><h4>' + esc(tr(s.title)) + '</h4><p>' + esc(tr(s.text)) + '</p></div></li>';
+    // Dua bidang: Programming dan Wet Lab Biology
+    $('#about-duo').innerHTML = S.tracks.map(function (t) {
+      return '<article class="dcard">' +
+        '<div class="dcard__head"><span class="dcard__icon">' + icon(t.icon, 22) + '</span><h4>' + esc(tr(t.name)) + '</h4></div>' +
+        '<p>' + esc(tr(t.blurb)) + '</p>' +
+        '<ul class="dcard__list">' + t.offers.map(function (o) {
+          return '<li>' + icon('check', 16) + '<span>' + esc(tr(o)) + '</span></li>';
+        }).join('') + '</ul>' +
+        '<a class="btn btn--ghost btn--small" href="#portfolio/' + esc(t.id) + '"><span>' + esc(ui('about.viewProjects')) + '</span>' + icon('arrow-right', 16) + '</a>' +
+      '</article>';
     }).join('');
 
-    $('#about-testi').innerHTML = S.testimonials.map(function (t, i) {
+    // Bagian testimoni disembunyikan kalau datanya kosong
+    var testi = S.testimonials || [];
+    $('#block-testi').hidden = testi.length === 0;
+    $('#about-testi').innerHTML = testi.map(function (t, i) {
       return '<li><button type="button" class="tcard" data-testi="' + i + '">' +
         '<span class="tcard__who"><span class="tcard__avatar" aria-hidden="true">' + esc(t.initials) + '</span>' +
         '<span><span class="tcard__name">' + esc(t.name) + '</span><span class="tcard__role">' + esc(tr(t.role)) + '</span></span></span>' +
         '<span class="tcard__text">' + esc(tr(t.text)) + '</span></button></li>';
     }).join('');
 
-    $('#about-stack').innerHTML = S.stack.map(function (s) { return '<li class="chip">' + esc(s) + '</li>'; }).join('');
+    $('#about-stack').innerHTML = S.tracks.map(function (t) {
+      return '<div class="stackgroup"><h4 class="stackgroup__title"><span class="track__icon">' + icon(t.icon, 18) + '</span>' + esc(tr(t.name)) + '</h4>' +
+        '<ul class="chips chips--static">' + (S.stack[t.id] || []).map(function (s) {
+          return '<li class="chip">' + esc(tr(s)) + '</li>';
+        }).join('') + '</ul></div>';
+    }).join('');
   }
 
   function runCounters() {
@@ -171,20 +191,64 @@
 
   /* ---------- Resume ---------- */
   function renderResume() {
+    function tags(list) {
+      return list && list.length
+        ? '<ul class="timeline__tags">' + list.map(function (t) { return '<li class="mini">' + esc(tr(t)) + '</li>'; }).join('') + '</ul>'
+        : '';
+    }
     function tl(list) {
       return list.map(function (x) {
         return '<li><span class="timeline__period">' + esc(tr(x.period)) + '</span>' +
                '<h4>' + esc(tr(x.title)) + '</h4><p class="timeline__org">' + esc(tr(x.org)) + '</p>' +
-               '<p class="timeline__text">' + esc(tr(x.text)) + '</p></li>';
+               '<p class="timeline__text">' + esc(tr(x.text)) + '</p>' + tags(x.tags) + '</li>';
       }).join('');
     }
-    $('#r-exp').innerHTML = tl(S.experience);
-    $('#r-edu').innerHTML = tl(S.education);
-    $('#r-skills').innerHTML = S.skills.map(function (s) {
-      return '<li><div class="skill__row"><span>' + esc(s.name) + '</span><span class="skill__pct">' + s.level + '%</span></div>' +
-             '<div class="skill__track" role="progressbar" aria-label="' + esc(s.name) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + s.level + '">' +
-             '<span class="skill__fill" style="--lvl:' + (s.level / 100) + '"></span></div></li>';
+    function head(t, text, id) {
+      return '<h4 class="track__title"' + (id ? ' id="' + id + '"' : '') + '><span class="track__icon">' + icon(t.icon, 18) + '</span>' + esc(text) + '</h4>';
+    }
+
+    // Pengalaman dibagi per bidang: Programming dan Wet Lab Biology
+    $('#r-exp').innerHTML = S.tracks.map(function (t) {
+      var items = S.experience.filter(function (x) { return x.track === t.id; });
+      return '<section class="track" aria-labelledby="h-exp-' + esc(t.id) + '">' +
+        head(t, tr(t.expTitle), 'h-exp-' + t.id) +
+        '<ol class="timeline">' + tl(items) + '</ol></section>';
     }).join('');
+
+    // Organisasi dan kegiatan (di luar dua bidang), disembunyikan bila datanya kosong
+    var orgs = S.organizations || [];
+    $('#block-org').hidden = orgs.length === 0;
+    $('#r-org').innerHTML = tl(orgs);
+
+    $('#r-edu').innerHTML = tl(S.education);
+
+    // Penghargaan dan sertifikasi: daftar singkat dengan baris keterangan
+    function entries(list, line) {
+      return list.map(function (x) {
+        return '<li><strong>' + esc(tr(x.title)) + '</strong><span>' + esc(line(x)) + '</span></li>';
+      }).join('');
+    }
+    var awards = S.awards || [], certs = S.certifications || [];
+    $('#block-recog').hidden = awards.length === 0 && certs.length === 0;
+    $('#block-awards').hidden = awards.length === 0;
+    $('#block-certs').hidden = certs.length === 0;
+    $('#r-awards').innerHTML = entries(awards, function (a) { return tr(a.by) + (a.year ? ' · ' + a.year : ''); });
+    $('#r-certs').innerHTML = entries(certs, function (c) { return tr(c.issuer); });
+
+    var skillsHtml = S.tracks.map(function (t) {
+      return '<section class="track">' + head(t, tr(t.name)) +
+        '<ul class="chips chips--static">' + (S.skills[t.id] || []).map(function (s) {
+          return '<li class="chip">' + esc(tr(s)) + '</li>';
+        }).join('') + '</ul></section>';
+    }).join('');
+    var langs = S.languages || [];
+    if (langs.length) {
+      skillsHtml += '<section class="track track--wide">' + head({ icon: 'globe' }, ui('resume.languages')) +
+        '<ul class="chips chips--static">' + langs.map(function (l) {
+          return '<li class="chip"><strong>' + esc(tr(l.name)) + '</strong> · ' + esc(tr(l.level)) + '</li>';
+        }).join('') + '</ul></section>';
+    }
+    $('#r-skills').innerHTML = skillsHtml;
   }
 
   /* ---------- Chip filter (dipakai Portofolio & Blog) ---------- */
@@ -198,17 +262,52 @@
   }
 
   /* ---------- Portofolio ---------- */
-  var PCATS = ['all', 'web', 'mobile', 'design', 'api'];
+  function trackById(id) {
+    return S.tracks.filter(function (t) { return t.id === id; })[0] || S.tracks[0];
+  }
+  function projectsOf(trackId) {
+    return S.projects.filter(function (p) { return p.track === trackId; });
+  }
 
+  // Tombol pilih bidang (Programming / Wet Lab Biology) beserta jumlah proyek
+  function renderPortfolioTracks() {
+    var box = $('#p-tracks');
+    box.innerHTML = S.tracks.map(function (t) {
+      return '<button type="button" data-track="' + esc(t.id) + '" aria-pressed="' + (t.id === state.pf.track) + '">' +
+        icon(t.icon, 20) + '<span class="trackswitch__name">' + esc(tr(t.name)) + '</span>' +
+        '<span class="trackswitch__count">' + projectsOf(t.id).length + '</span></button>';
+    }).join('');
+    $$('button', box).forEach(function (b) {
+      b.addEventListener('click', function () { setPortfolioTrack(b.getAttribute('data-track'), true); });
+    });
+  }
+
+  function setPortfolioTrack(id, updateHash) {
+    state.pf.track = trackById(id).id;
+    state.pf.cat = 'all';
+    renderPortfolio();
+    // Perbarui alamat supaya bidang yang dipilih bisa dibagikan, tanpa menggulir halaman
+    if (updateHash && window.history && history.replaceState) history.replaceState(null, '', '#portfolio/' + state.pf.track);
+  }
+
+  function renderPortfolio() {
+    renderPortfolioTracks();
+    renderPortfolioChips();
+    renderPortfolioGrid();
+  }
+
+  // Kategori diambil dari proyek pada bidang yang aktif, jadi tidak perlu daftar tetap
   function renderPortfolioChips() {
-    renderChips($('#p-chips'), PCATS, 'portfolio', state.pf.cat, function (c) {
+    var cats = ['all'];
+    projectsOf(state.pf.track).forEach(function (p) { if (cats.indexOf(p.category) < 0) cats.push(p.category); });
+    renderChips($('#p-chips'), cats, 'portfolio', state.pf.cat, function (c) {
       state.pf.cat = c; renderPortfolioChips(); renderPortfolioGrid();
     });
   }
 
   function renderPortfolioGrid() {
     var q = state.pf.q.trim().toLowerCase();
-    var list = S.projects.filter(function (p) {
+    var list = projectsOf(state.pf.track).filter(function (p) {
       if (state.pf.cat !== 'all' && p.category !== state.pf.cat) return false;
       if (!q) return true;
       var hay = [tr(p.title), tr(p.summary), ui('portfolio.' + p.category), p.tech.join(' ')].join(' ').toLowerCase();
@@ -229,17 +328,22 @@
   function openProject(id, trigger) {
     var p = S.projects.filter(function (x) { return x.id === id; })[0];
     if (!p) return;
+    var t = trackById(p.track);
     var links = '';
     if (p.links && p.links.demo) links += '<a class="btn" href="' + esc(p.links.demo) + '" target="_blank" rel="noopener">' + icon('external', 18) + '<span>' + esc(ui('portfolio.demo')) + '</span></a>';
     if (p.links && p.links.repo) links += '<a class="btn btn--ghost" href="' + esc(p.links.repo) + '" target="_blank" rel="noopener">' + icon('github', 18) + '<span>' + esc(ui('portfolio.repo')) + '</span></a>';
+    var hl = (p.highlights || []).map(function (h) {
+      return '<li><strong>' + esc(tr(h.value)) + '</strong><span>' + esc(tr(h.label)) + '</span></li>';
+    }).join('');
     openModal(
       '<div class="mbody mbody--split">' +
         '<div class="mbody__img"><img src="' + esc(p.cover) + '" alt=""></div>' +
         '<div class="mbody__text">' +
           '<h2 id="m-title">' + esc(tr(p.title)) + '</h2>' +
-          '<div class="mbody__meta"><span class="tag">' + esc(ui('portfolio.' + p.category)) + '</span><span>' + esc(ui('portfolio.year')) + ' ' + p.year + '</span></div>' +
+          '<div class="mbody__meta"><span class="tag">' + esc(ui('portfolio.' + p.category)) + '</span><span>' + esc(tr(t.name)) + '</span><span>' + esc(ui('portfolio.year')) + ' ' + p.year + '</span></div>' +
           '<div class="prose"><p>' + esc(tr(p.description)) + '</p></div>' +
-          '<h3>' + esc(ui('portfolio.tech')) + '</h3>' +
+          (hl ? '<ul class="hl">' + hl + '</ul>' : '') +
+          '<h3>' + esc(tr(t.toolsLabel)) + '</h3>' +
           '<ul class="chips chips--static">' + p.tech.map(function (t) { return '<li class="chip">' + esc(t) + '</li>'; }).join('') + '</ul>' +
           (links ? '<div class="mbody__actions">' + links + '</div>' : '') +
         '</div>' +
@@ -541,9 +645,19 @@
     if (id === 'about') setTimeout(runCounters, 250);
   }
 
+  // Alamat bisa berupa #resume atau #portfolio/wetlab (halaman + bidang yang dipilih)
   function route(moveFocus) {
-    var h = location.hash.replace('#', '');
-    showPage(PAGES.indexOf(h) > -1 ? h : 'about', moveFocus);
+    var parts = location.hash.replace('#', '').split('/');
+    var page = PAGES.indexOf(parts[0]) > -1 ? parts[0] : 'about';
+    if (page === 'portfolio' && parts[1]) {
+      var want = S.tracks.filter(function (t) { return t.id === parts[1]; })[0];
+      if (want && want.id !== state.pf.track) {
+        state.pf.track = want.id;
+        state.pf.cat = 'all';
+        renderPortfolio();
+      }
+    }
+    showPage(page, moveFocus);
   }
   window.addEventListener('hashchange', function () { route(true); });
 
@@ -575,8 +689,7 @@
     renderSidebar();
     renderAbout();
     renderResume();
-    renderPortfolioChips();
-    renderPortfolioGrid();
+    renderPortfolio();
     renderBlogChips();
     renderBlogList();
     renderContact();

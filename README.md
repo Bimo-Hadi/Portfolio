@@ -1,93 +1,143 @@
-# Personal Portfolio
+# Bimo Hadi Permana — Portfolio
 
-The layout is inspired by [vCard](https://github.com/codewithsadee/vcard-personal-portfolio).
+A bilingual (Indonesian / English) personal portfolio split into two tracks:
+**Programming** and **Wet Lab Biology**.
 
-A responsive portfolio website (plain HTML + CSS + JavaScript, no build step, no npm).
-Its layout (profile sidebar + tabbed pages) follows that inspiration, but all code,
-design, and assets were rewritten from scratch with a number of improvements.
+It is plain HTML + CSS + JavaScript, with no build step and no npm.
+The layout (profile sidebar + tabbed pages) is inspired by
+[vCard](https://github.com/codewithsadee/vcard-personal-portfolio); all code,
+design, and assets were rewritten from scratch.
 
-## How to run (one step)
+## Two tracks
 
-**Easiest:** double-click `index.html`. Done.
+Every experience, skill, tool list, and project belongs to one track. The tracks are
+defined once, in `tracks` inside `Folders/js/data.js`, and the pages follow them:
 
-**Or use a local server** (closer to the online environment):
+| Page          | What it shows                                                                                   |
+| ------------- | ----------------------------------------------------------------------------------------------- |
+| **About**     | One card per track, then the tools and techniques grouped by track                              |
+| **Resume**    | Experience in two timelines (Programming Experiences / Wet Lab Biology Experiences), organizations and outreach, education, awards, certifications, and skills per track plus languages |
+| **Portfolio** | A track switch (with project counts), categories taken from the chosen track, and search        |
 
-- Windows: double-click `start.bat`
-- macOS / Linux: run `./start.sh` (if needed: `chmod +x start.sh`)
-- Manual: `python -m http.server 8080`, then open http://localhost:8080
+A track can be linked directly: `index.html#portfolio/programming` and
+`index.html#portfolio/wetlab`.
 
-Nothing needs to be installed. Google Fonts are loaded from the internet when
-available; when offline, the site automatically falls back to system fonts.
+## How to run
+
+**Easiest:** open `index.html` in a browser (double-click). Nothing else is needed.
+
+**Or use a local server:**
+
+- Windows: double-click `Folders/start.bat`
+- macOS / Linux: run `sh Folders/start.sh`
+- Manual, from the repository root: `python3 -m http.server 8080`, then open http://localhost:8080
+
+Google Fonts load from the internet when available. Offline, the site falls back to system fonts.
 
 ## Changing the content
 
-All content lives in **`js/data.js`**: name, photo, contact details, services,
-testimonials, resume, skills, projects, and blog posts. Text is written in two
-languages:
+All content is in **`Folders/js/data.js`**. Text that is shown to visitors is written in two languages:
 
 ```js
 title: { id: "Judul Indonesia", en: "English title" }
 ```
 
-| What you want to change   | Where                                               |
-| ------------------------- | --------------------------------------------------- |
-| Name, email, social media | `js/data.js` → `profile`                            |
-| Profile photo             | replace `assets/img/avatar.png` (or use `.jpg` and update `profile.avatar`) |
-| Projects                  | `js/data.js` → `projects` (images in `assets/img/`) |
-| Blog posts                | `js/data.js` → `posts`                              |
-| Button/label text         | `js/i18n.js`                                        |
-| Base and accent colors    | top of `css/style.css`                              |
+| What you want to change         | Where                                                         |
+| ------------------------------- | ------------------------------------------------------------- |
+| Name, email, social links       | `data.js` → `profile`                                         |
+| Profile photo                   | replace `Folders/assets/img/avatar.png`                       |
+| The two tracks and their labels | `data.js` → `tracks`                                          |
+| About text and statistics       | `data.js` → `about`                                           |
+| Experience                      | `data.js` → `experience` (each entry has `track`)             |
+| Education                       | `data.js` → `education`                                       |
+| Organizations and outreach      | `data.js` → `organizations` (same shape as `experience`, without `track`) |
+| Awards and certifications       | `data.js` → `awards` and `certifications`                     |
+| Languages                       | `data.js` → `languages` (`name` and `level`)                  |
+| Skills (chips) and tools        | `data.js` → `skills` and `stack` (both keyed by track id)     |
+| Projects                        | `data.js` → `projects` (each project has `track`)             |
+| Blog posts                      | `data.js` → `posts`                                           |
+| Button and label text           | `Folders/js/i18n.js`                                          |
+| Base and accent colors          | top of `Folders/css/style.css`                                |
+
+### Adding a project
+
+```js
+{
+  id: "my-project",              // unique
+  track: "programming",          // "programming" or "wetlab"
+  category: "ai",                // groups projects inside the track (see below)
+  year: 2026,
+  cover: "Folders/assets/img/covers/my-project.svg",
+  title:       { id: "...", en: "..." },
+  summary:     { id: "...", en: "..." },   // one line, shown on the card
+  description: { id: "...", en: "..." },   // shown in the detail window
+  highlights: [                  // optional: a few numbers shown as small stat boxes (three fit best)
+    { value: { id: "0,85", en: "0.85" }, label: { id: "Akurasi", en: "Accuracy" } }
+  ],
+  tech: ["Python", "FastAPI"],   // shown as "Technologies" (Programming) or "Methods" (Wet Lab)
+  links: { repo: "https://github.com/...", demo: "https://..." }   // both optional
+}
+```
+
+**Categories.** The category chips in the Portfolio page come from the projects of the chosen
+track. A new category needs a label in both languages in `Folders/js/i18n.js`, under
+`portfolio.<category>` (for example `portfolio.ai`). The categories in use are `ai`, `data`,
+`bioinfo`, and `web` for Programming, and `qc`, `cell`, `molecular`, and `bioprocess` for Wet Lab.
+
+**Experience.** Add an entry to `experience` with `track`, `period`, `title`, `org`, `text`, and
+optional `tags`. It appears in the matching timeline on the Resume page.
+
+**Optional Resume blocks.** `organizations`, `awards`, `certifications`, and `languages` are each
+hidden when their list is empty (`[]`), so you can remove a block by emptying it.
+Certificate ID numbers are intentionally not shown on the site.
+
+### Cover images
+
+Project covers are SVG illustrations in `Folders/assets/img/covers/`, made at 1600 × 1000.
+You can replace any of them with a real photo or screenshot (JPG, PNG, or WebP) and update the
+project's `cover` path. Images are cropped with `object-fit: cover`, so other aspect ratios are safe.
 
 ### Contact form
-By default, the form opens the email app with a ready-to-send message (`mailto:`).
-To send messages directly from the website, sign up for a form service such as
-Formspree and fill in `contact.endpoint` in `js/data.js` with its URL.
 
-## What was changed compared to the original vCard
+By default the form opens the email app with a ready-to-send message (`mailto:`).
+To send messages from the website, sign up for a form service such as Formspree and put its URL in
+`contact.endpoint` in `data.js`.
 
-- **Light/dark** theme (follows the system and remembers your choice) and **4 accent colors**
-- **Two languages**, Indonesian/English, with one click
-- Content **centralized in `data.js`**, so there is no need to edit the HTML
-- Typing effect for roles, animated statistics counters, and animated skill bars
-- Portfolio with **filter + search** and a project detail window
-- Blog with **topic filter + search** and an article reader
-- Testimonials that can be opened in full, a technology list, and services
-- Contact form with **validation**, a copy-email button, and a WhatsApp link
-- **Print / save as PDF** button for the resume (dedicated print layout)
-- Accessibility: skip-to-content link, visible keyboard focus, ARIA, `prefers-reduced-motion`
-- No dependencies: all images are local **PNG/JPG** files, so it works offline
-- Hash-based routing, so `index.html#portfolio` can be shared directly
+## Features
+
+- Light and dark theme (follows the system and remembers the choice) and 4 accent colors
+- Two languages, Indonesian and English, switched with one click
+- Content centralized in `data.js`, so the HTML does not need editing
+- Typing effect for roles and animated statistics counters
+- Portfolio with track switch, category filter, search, and a project detail window
+- Blog with topic filter, search, and an article reader
+- Contact form with validation, a copy-email button, and a WhatsApp link
+- Print / save as PDF button for the resume, with its own print layout
+- Accessibility: skip-to-content link, visible keyboard focus, ARIA, and `prefers-reduced-motion`
+- Hash-based routing, so any page or track can be shared as a link
+- No dependencies; all images are local files, so it works offline
 
 ## Structure
 
 ```
-Portofolio-Bimo.github.io/
+Portfolio/
 ├─ index.html
-├─ css/
-│  └─ style.css
-├─ js/
-│  ├─ data.js     ← content (edit here)
-│  ├─ i18n.js     ← interface text
-│  └─ app.js      ← logic
-├─ assets/
-│  ├─ favicon.png, apple-touch-icon.png
-│  └─ img/        ← avatar.png, project-*.jpg, blog-*.jpg
-├─ start.bat / start.sh
+├─ Folders/
+│  ├─ css/style.css
+│  ├─ js/
+│  │  ├─ data.js        ← content (edit here)
+│  │  ├─ i18n.js        ← interface text
+│  │  └─ app.js         ← logic
+│  ├─ assets/
+│  │  ├─ favicon.png, apple-touch-icon.png
+│  │  └─ img/           ← avatar.png, blog-*.jpg, covers/*.svg
+│  └─ start.bat / start.sh
 └─ LICENSE
 ```
 
-## Recommended image sizes
-
-| Image           | Size             | Format     |
-| --------------- | ---------------- | ---------- |
-| Profile photo   | 800 × 800 px     | PNG / JPG  |
-| Project cover   | 1600 × 1000 px   | JPG        |
-| Blog cover      | 1600 × 900 px    | JPG        |
-| Favicon         | 256 × 256 px     | PNG        |
-
-The sample images are made at twice their display size to stay sharp on retina screens.
-Images are cropped automatically (`object-fit: cover`), so different aspect ratios are still safe to use.
-
 ## Notes
-The name, contact details, projects, and articles are **fictional examples**. Replace them before publishing.
-For free hosting, upload the whole folder to GitHub Pages, Netlify, or Cloudflare Pages.
+
+- The four blog posts are sample articles. Replace them with your own writing before publishing.
+- `testimonials` is empty, and the testimonials block on the About page is hidden while it is.
+  Add real quotes there if you have permission to publish them.
+- For free hosting, upload the repository to GitHub Pages, Netlify, or Cloudflare Pages.

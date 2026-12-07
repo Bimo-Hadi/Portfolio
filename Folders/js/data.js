@@ -9,8 +9,8 @@ window.SITE = {
     name: "Bimo Hadi Permana",
     avatar: "Folders/assets/img/avatar.png",
     roles: {
-      id: ["Bioinformatika", "AI/ML Engineer", "Genomik"],
-      en: ["Bioinformatics", "AI/ML Engineer", "Genomic"]
+      id: ["Biologi Wet Lab", "AI/ML Engineer", "Bioinformatika", "Genomik"],
+      en: ["Wet Lab Biology", "AI/ML Engineer", "Bioinformatics", "Genomics"]
     },
     status: {
       id: "Terbuka untuk proyek freelance dan lab molekular-sel",
@@ -19,169 +19,448 @@ window.SITE = {
     email: "bihape123@gmail.com",
     phone: "+62 895-3834-72512",
     whatsapp: "62895383472512",           // nomor WhatsApp tanpa tanda + atau spasi
-    birthday: "Prefer not to say",              // format YYYY-MM-DD
+    birthday: { id: "Tidak ingin disebutkan", en: "Prefer not to say" },   // atau tulis "YYYY-MM-DD" untuk menampilkan tanggal
     location: { id: "Kota Bekasi, Indonesia", en: "Bekasi City, Indonesia" },
     social: [
-      { icon: "github",    label: "GitHub",    url: "https://github.com/bimo-hadii" },
-      { icon: "linkedin",  label: "LinkedIn",  url: "https://www.linkedin.com/bimo-hadi-permana" },
+      { icon: "github",    label: "GitHub",    url: "https://github.com/Bimo-Hadi" },
+      { icon: "linkedin",  label: "LinkedIn",  url: "https://www.linkedin.com/in/bimo-hadi-permana" },
       { icon: "instagram", label: "Instagram", url: "https://www.instagram.com/bimo.hadii" },
       { icon: "globe",     label: "Website",   url: "https://share.google/KoyrnBjFjfMcEQUvH" }
     ]
   },
 
   seo: {
-    title:       { id: "Bimo Hadi Permana — Bioinformatika dan AI/ML engineer",
-                   en: "Bimo Hadi Permana — Bioinformatics and AI/ML engineer" },
-    description: { id: "Portofolio Bimo Hadi Permana: proyek web, aplikasi mobile, AI/ML, dan tulisan seputar pengembangan perangkat lunak.",
-                   en: "Portfolio of Bimo Hadi Permana: web projects, mobile apps, AI/ML, and writing about software development." }
+    title:       { id: "Bimo Hadi Permana — Biologi Wet Lab, Bioinformatika, dan AI/ML",
+                   en: "Bimo Hadi Permana — Wet Lab Biology, Bioinformatics, and AI/ML" },
+    description: { id: "Portofolio Bimo Hadi Permana: pengalaman wet lab (sel punca, QC mikrobiologi, biologi molekuler) dan programming (AI/ML citra medis, bioinformatika, analisis data).",
+                   en: "Portfolio of Bimo Hadi Permana: wet lab experience (stem cells, microbiology QC, molecular biology) and programming (medical-imaging AI/ML, bioinformatics, data analysis)." }
   },
 
   about: {
     paragraphs: [
-      { id: "Saya Bimo, pengembang full-stack yang suka membuat produk digital yang cepat, mudah dipakai, dan enak dilihat. Lima tahun terakhir saya membangun aplikasi web dan mobile untuk UMKM, startup, dan lembaga pendidikan di Indonesia.",
-        en: "I'm Bimo, a full-stack developer who builds digital products that are fast, easy to use, and pleasant to look at. For the past five years I've been shipping web and mobile apps for small businesses, startups, and schools in Indonesia." },
-      { id: "Saya mengerjakan semuanya, mulai dari riset pengguna dan prototipe di Figma sampai kode front-end, API, dan deployment. Saya percaya antarmuka yang baik dimulai dari pemahaman yang jelas tentang orang yang memakainya.",
-        en: "I handle the whole path: user research and Figma prototypes, front-end code, APIs, and deployment. I believe a good interface starts with a clear understanding of the people who use it." },
-      { id: "Di luar pekerjaan, saya menulis artikel teknis, mengisi workshop komunitas, dan mencoba seduh kopi dari daerah yang berbeda setiap minggu.",
-        en: "Outside of work I write technical articles, run community workshops, and try a coffee from a different region every week." }
+      { id: "Saya Bimo, mahasiswa Biologi semester tujuh di FMIPA Universitas Indonesia (IPK 3,60/4,00) yang tertarik pada R&D sel punca dan bioinformatika. Saya sudah lebih dari dua tahun bekerja di laboratorium, terutama biologi sel dan molekuler, dan membangun proyek coding di bidang bioinformatika dan AI.",
+        en: "I'm Bimo, a seventh-semester Biology student at the Faculty of Mathematics and Natural Sciences, Universitas Indonesia (GPA 3.60/4.00), interested in stem cell R&D and bioinformatics. I have more than two years of laboratory experience, mostly in cell and molecular biology, and I build coding projects in bioinformatics and AI." },
+      { id: "Di sisi wet lab, saya magang Quality Control di PT Prodia Stem Cell (ProSTEM) pada Januari–Agustus 2026: mengoperasikan flow cytometry, menjalankan uji validasi untuk sertifikasi BPOM (mikoplasma, BCA, diferensiasi), memantau pertumbuhan mikroba, dan membantu tim riset dengan kultur sel serta ELISA, CCK-8, dan MTT. Saya juga asisten praktikum Genetika (2025) dan Biologi Molekuler (2026) di Biologi UI.",
+        en: "On the wet-lab side, I did a Quality Control internship at PT Prodia Stem Cell (ProSTEM) from January to August 2026: operating flow cytometry, running validation tests for BPOM certification (mycoplasma, BCA, differentiation), monitoring microbial growth, and helping the research team with cell culture, ELISA, CCK-8, and MTT. I have also been a lab teaching assistant for Genetics (2025) and Molecular Biology (2026) at Biology UI." },
+      { id: "Di sisi komputasi, saya menganalisis RNA-seq dengan R dan Bioconductor, mengerjakan analisis sekuens dan filogenetika, dan membangun prototipe AI untuk triase USG payudara pada kompetisi studi kasus ASBE UI 2026. Saya juga pernah menjadi relawan di komunitas bioinformatika OmicsLite. Saya terbuka untuk proyek freelance dan pekerjaan di laboratorium molekuler-sel.",
+        en: "On the computational side, I analyse RNA-seq data with R and Bioconductor, work on sequence analysis and phylogenetics, and built an AI prototype for breast ultrasound triage for the ASBE UI 2026 case competition. I also volunteered with the OmicsLite bioinformatics community. I'm open to freelance projects and cell-molecular lab work." }
     ],
     stats: [
-      { value: 5,    suffix: "+", label: { id: "Tahun pengalaman",   en: "Years of experience" } },
-      { value: 38,   suffix: "",  label: { id: "Proyek selesai",     en: "Projects delivered" } },
-      { value: 21,   suffix: "",  label: { id: "Klien puas",         en: "Happy clients" } },
-      { value: 1200, suffix: "",  label: { id: "Cangkir kopi",       en: "Cups of coffee" } }
+      { value: 2,   suffix: "+", label: { id: "Tahun pengalaman laboratorium",              en: "Years of lab experience" } },
+      { value: 6,   suffix: "+", label: { id: "Penghargaan tingkat fakultas dan nasional",  en: "Faculty and national-level awards" } },
+      { value: 17,  suffix: "+", label: { id: "Organisasi aktif",                           en: "Active organizations" } },
+      { value: 400, suffix: "+", label: { id: "Peserta program OmicsLite",                  en: "OmicsLite program participants" } }
     ]
   },
 
-  services: [
-    { icon: "code",       title: { id: "Pengembangan Web",    en: "Web Development" },
-      text: { id: "Situs dan aplikasi web yang cepat, responsif, dan mudah dirawat.",
-              en: "Fast, responsive, maintainable websites and web apps." } },
-    { icon: "smartphone", title: { id: "Aplikasi Mobile",     en: "Mobile Apps" },
-      text: { id: "Aplikasi Android dan iOS dengan React Native dan PWA.",
-              en: "Android and iOS apps built with React Native and PWA." } },
-    { icon: "layers",     title: { id: "Desain UI/UX",        en: "UI/UX Design" },
-      text: { id: "Riset, wireframe, dan prototipe yang sudah diuji ke pengguna.",
-              en: "Research, wireframes, and prototypes tested with real users." } },
-    { icon: "server",     title: { id: "API & Backend",       en: "API & Backend" },
-      text: { id: "REST API, basis data, dan deployment yang aman dan terdokumentasi.",
-              en: "Secure, documented REST APIs, databases, and deployment." } }
+  /* Dua bidang pengalaman. Pengalaman, keahlian, alat, dan proyek di bawah memakai
+     salah satu id ini: "programming" atau "wetlab". Untuk menambah bidang baru,
+     tambahkan satu objek di sini dan pakai id-nya di bagian lain. */
+  tracks: [
+    { id: "programming", icon: "code",
+      name:        { id: "Programming", en: "Programming" },
+      expTitle:    { id: "Pengalaman Programming", en: "Programming Experiences" },
+      toolsLabel:  { id: "Teknologi", en: "Technologies" },
+      blurb: { id: "Machine learning untuk citra biomedis, analisis RNA-seq dan sekuens, serta analisis data.",
+               en: "Machine learning for biomedical images, RNA-seq and sequence analysis, and data analysis." },
+      offers: [
+        { id: "AI/ML untuk citra medis",               en: "AI/ML for medical imaging" },
+        { id: "RNA-seq dan analisis jalur dengan R",   en: "RNA-seq and pathway analysis in R" },
+        { id: "Analisis sekuens dan filogenetika",     en: "Sequence analysis and phylogenetics" },
+        { id: "Analisis data dengan Python dan SQL",   en: "Data analysis with Python and SQL" }
+      ] },
+    { id: "wetlab", icon: "flask",
+      name:        { id: "Wet Lab Biology", en: "Wet Lab Biology" },
+      expTitle:    { id: "Pengalaman Wet Lab Biologi", en: "Wet Lab Biology Experiences" },
+      toolsLabel:  { id: "Metode", en: "Methods" },
+      blurb: { id: "Kultur sel punca, uji QC, serta biologi molekuler dan bioproses di laboratorium.",
+               en: "Stem cell culture, QC assays, and molecular biology and bioprocessing at the bench." },
+      offers: [
+        { id: "Kultur sel dan sel punca mesenkimal",                                      en: "Cell culture and mesenchymal stem cells" },
+        { id: "Uji QC: flow cytometry, mikoplasma, BCA, pemantauan mikroba",              en: "QC assays: flow cytometry, mycoplasma, BCA, microbial monitoring" },
+        { id: "Biologi molekuler: isolasi DNA/RNA/protein, PCR, SDS-PAGE, CRISPR-Cas9",  en: "Molecular biology: DNA/RNA/protein isolation, PCR, SDS-PAGE, CRISPR-Cas9" },
+        { id: "Bioproses: kromatografi, UF/DF, dan HPLC",                                 en: "Bioprocessing: chromatography, UF/DF, and HPLC" }
+      ] }
   ],
 
-  testimonials: [
-    { name: "Dimas Anggara", role: { id: "Pemilik Warung Pintar", en: "Owner, Warung Pintar" }, initials: "DA",
-      text: { id: "Bimo mengubah kebutuhan kami yang berantakan menjadi aplikasi kasir yang rapi. Pegawai baru pun bisa memakainya dalam satu hari. Komunikasinya jelas dan hasilnya selalu tepat waktu.",
-              en: "Bimo turned our messy requirements into a tidy point-of-sale app. New staff can use it within a day. Communication was clear and delivery was always on time." } },
-    { name: "Rina Maharani", role: { id: "Product Manager, Rute Kita", en: "Product Manager, Rute Kita" }, initials: "RM",
-      text: { id: "Jarang menemukan developer yang peduli pada detail desain sekaligus performa. Waktu muat aplikasi kami turun lebih dari separuh setelah Bimo turun tangan.",
-              en: "It's rare to find a developer who cares about design detail and performance alike. Our app's load time dropped by more than half after Bimo stepped in." } },
-    { name: "Bima Prasetyo", role: { id: "Dosen, Institut Teknologi", en: "Lecturer, Institute of Technology" }, initials: "BP",
-      text: { id: "Workshop yang dibawakan Bimo mudah diikuti dan penuh contoh nyata. Mahasiswa saya langsung bisa mempraktikkannya di proyek akhir mereka.",
-              en: "Bimo's workshop was easy to follow and full of real examples. My students could apply it to their final projects right away." } }
-  ],
+  /* Kosongkan ([]) agar bagian "Kata mereka" disembunyikan. Isi dengan testimoni asli
+     bila ada: { name, role: {id,en}, initials, text: {id,en} } */
+  testimonials: [],
 
-  stack: ["HTML5", "CSS3", "JavaScript", "React", "Next.js", "Node.js", "Laravel", "R Programming",
-          "PostgreSQL", "MongoDB", "Docker", "Git", "Figma", "Tailwind CSS", "React Native", "Linux"],
+  /* Alat, perangkat lunak, dan instrumen yang dipakai, per bidang */
+  stack: {
+    programming: ["Python", "scikit-learn", "TensorFlow / Keras", "FastAPI", "R / Bioconductor", "DESeq2",
+                  "SQL", "Bash", "Git & GitHub", "Google Colab", "Excel (pivot table)", "BLAST", "MEGA",
+                  "MAUVE", "Primer3", "antiSMASH", "g:Profiler", "KEGG", "TYGS", "Proksee",
+                  "HTML, CSS, JavaScript"],
+    wetlab: ["Flow cytometry", "ELISA", "CCK-8 / MTT", "BCA assay", "PCR", "Gel electrophoresis", "SDS-PAGE",
+             "NanoDrop", "Column chromatography", "RP-HPLC", "TFF (UF/DF)", "TrueCut Cas9", "CRISPRMAX",
+             "DAPI / PI staining", "TLC"]
+  },
 
   education: [
-    { period: "2017 – 2021",
+    { period: "2023 – 2027",
       title: { id: "S1 Biologi", en: "B.Sc. in Biology" },
-      org: "University of Indonesia",
-      text: { id: "IPK 3.60/4.00. Skripsi tentang Efektivitas CAR-NK pada Heparcarcinoma di tikus.",
-              en: "GPA 3.60/4.00. Thesis on effectivity CAR-NK in HCC mice." } },
-    { period: "2023",
-      title: { id: "Sertifikasi UX Design", en: "UX Design Certification" },
-      org: "Program daring",
-      text: { id: "Riset pengguna, wireframing, dan pengujian kegunaan dari awal sampai akhir.",
-              en: "User research, wireframing, and usability testing end to end." } },
-    { period: "2014 – 2017",
-      title: { id: "SMA Negeri 103 Jakarta, Jurusan IPA", en: "Public High School 103 Jakarta, Science Track" },
-      org: "Jakarta"}
+      org: { id: "Universitas Indonesia, FMIPA, Depok", en: "Universitas Indonesia, Faculty of Mathematics and Natural Sciences, Depok" },
+      text: { id: "IPK 3,60/4,00. Pendidikan nonformal: kursus coding, rekayasa biomedis untuk computer vision (Beeonic 2026), dan kursus bioinformatika.",
+              en: "GPA 3.60/4.00. Informal education: coding courses, biomedical engineering in computer vision (Beeonic 2026), and bioinformatics courses." } },
+    { period: "2022 – 2023",
+      title: { id: "SMA, jurusan Matematika dan IPA", en: "High school, Mathematics and Sciences" },
+      org: "SMAN 103 Jakarta, East Jakarta",
+      text: { id: "Nilai akhir 90,03/100.", en: "Final grade 90.03/100." } }
   ],
 
+  /* track: "programming" | "wetlab". tags = alat atau metode (opsional).
+     Urutan: yang terpenting atau terbaru di atas. */
   experience: [
-    { period: { id: "2023 – Sekarang", en: "2023 – Present" },
-      title: { id: "Senior Full-stack Developer", en: "Senior Full-stack Developer" },
-      org: "Studio Nusa Digital",
-      text: { id: "Memimpin tim kecil berisi empat orang, menetapkan standar kode, dan mengirim produk untuk klien e-commerce serta pendidikan.",
-              en: "Leading a team of four, setting code standards, and shipping products for e-commerce and education clients." } },
-    { period: "2021 – 2023",
-      title: { id: "Front-end Developer", en: "Front-end Developer" },
-      org: "PT Teknologi Cahaya",
-      text: { id: "Membangun sistem desain dan dasbor internal. Menurunkan waktu muat halaman utama sebesar 54%.",
-              en: "Built a design system and internal dashboards. Cut main page load time by 54%." } },
-    { period: "2019 – 2021",
-      title: { id: "Web Developer Freelance", en: "Freelance Web Developer" },
-      org: { id: "Mandiri", en: "Self-employed" },
-      text: { id: "Mengerjakan lebih dari 15 situs untuk UMKM lokal sambil kuliah.",
-              en: "Delivered over 15 websites for local small businesses while studying." } }
+    /* ---------- Programming ---------- */
+    { track: "programming",
+      period: { id: "Nov 2026", en: "Nov 2026" },
+      title: { id: "Pengembang AI/ML: triase USG payudara", en: "AI/ML Developer: breast ultrasound triage" },
+      org: "ASBE UI Mini Study Case Competition 2026 (kasus RS Beeonic)",
+      text: { id: "Membangun pengklasifikasi USG payudara (normal, benign, malignant) berbasis EfficientNet-B0, lengkap dengan API FastAPI dan antarmuka web untuk daftar kerja radiolog. Sistem akhir berupa ensemble tiga model dengan flip test-time augmentation dan ambang malignant yang disetel pada data validasi.",
+              en: "Built a breast ultrasound classifier (normal, benign, malignant) on EfficientNet-B0, with a FastAPI service and a web interface for a radiologist worklist. The final system is an ensemble of three models with flip test-time augmentation and a malignant threshold tuned on validation data." },
+      tags: ["Python", "TensorFlow / Keras", "FastAPI"] },
+
+    { track: "programming",
+      period: { id: "Nov 2026", en: "Nov 2026" },
+      title: { id: "Latihan analisis dan visualisasi data", en: "Data analysis and visualization exercise" },
+      org: "MiniRevoU",
+      text: { id: "Membersihkan dan mengolah dataset proyek infrastruktur, lalu merancang grafik untuk melihat kontraktor mana yang menerima dana dan bagaimana dana tersebar.",
+              en: "Cleaned and processed an infrastructure project dataset, then designed charts showing which contractors receive funding and how it is distributed." },
+      tags: ["Data cleaning", "Data visualization"] },
+
+    { track: "programming",
+      period: { id: "Des 2025 – Mar 2026", en: "Dec 2025 – Mar 2026" },
+      title: { id: "Relawan, Divisi Riset dan Kurikulum", en: "Volunteer, Research and Curriculum Division" },
+      org: { id: "OmicsLite · komunitas bioinformatika (jarak jauh)", en: "OmicsLite · bioinformatics community (remote)" },
+      text: { id: "Meriset basis data bioinformatika, menyusun kerangka belajar berbasis proyek, dan membuat materi belajar singkat di GitHub (R) untuk 400+ peserta. Merancang modul pelatihan RNA-seq virus dengue; survei sebelum dan sesudah pelatihan menunjukkan peningkatan proporsi peserta yang melaporkan tingkat pemahaman “paham” (hingga 50% dari seluruh peserta).",
+              en: "Researched bioinformatics databases, developed a project-based learning framework, and produced concise learning materials on GitHub (R) for 400+ participants. Designed an RNA-seq training module on dengue virus; surveys before and after the training showed a higher share of participants reporting an “understood” level of knowledge (up to 50% of participants)." },
+      tags: ["R", "RNA-seq", "GitHub"] },
+
+    { track: "programming",
+      period: { id: "Mar – Jun 2025", en: "Mar – Jun 2025" },
+      title: { id: "RNA-seq dengan Bioconductor R", en: "RNA-seq with Bioconductor R" },
+      org: "DataCamp",
+      text: { id: "Menelusuri alur kerja RNA-seq pada 7 dataset manusia dengan 47.729 gen (ENSG), membandingkan ginjal normal dan fibrosis ginjal dengan fokus ekspresi gen SMOC2. Memakai DESeq2 dengan shrinkage log2 fold change untuk menentukan gen yang naik dan turun, serta koreksi Benjamini–Hochberg untuk menekan hasil positif palsu.",
+              en: "Worked through an RNA-seq workflow on 7 human datasets with 47,729 genes (ENSG), comparing normal kidney and kidney fibrosis with a focus on SMOC2 expression. Used DESeq2 with log2 fold-change shrinkage to find up- and down-regulated genes, and Benjamini–Hochberg correction to reduce false positives." },
+      tags: ["R", "Bioconductor", "DESeq2"] },
+
+    { track: "programming",
+      period: { id: "Jan – Jun 2025", en: "Jan – Jun 2025" },
+      title: { id: "Mata kuliah Bioinformatika (nilai A)", en: "Bioinformatics course (Grade A)" },
+      org: { id: "Biologi FMIPA UI", en: "Biology, FMIPA UI" },
+      text: { id: "Analisis sekuens gen dan asam amino dari 3 dataset dengan keluarga BLAST, perbandingan genom mitokondria dan kloroplas dengan MAUVE, gen terekspresi berbeda pada 26 pasien dengue (GEO, g:Profiler, KEGG; heatmap di R), evaluasi primer BRCA1 dengan Primer3, perakitan kontig Sanger dengan BioEdit, analisis metabolit sekunder dengan antiSMASH 8.0, dan pohon filogenetik di MEGA.",
+              en: "Analysed gene and amino acid sequences from 3 datasets with the BLAST family, compared mitochondrial and chloroplast genomes with MAUVE, analysed differentially expressed genes in 26 dengue patients (GEO, g:Profiler, KEGG; R heatmaps), evaluated BRCA1 primers with Primer3, assembled Sanger contigs with BioEdit, analysed secondary metabolites with antiSMASH 8.0, and built phylogenetic trees in MEGA." },
+      tags: ["BLAST", "MAUVE", "KEGG", "Primer3", "antiSMASH", "MEGA"] },
+
+    { track: "programming",
+      period: { id: "Jul 2024 – Jan 2025", en: "Jul 2024 – Jan 2025" },
+      title: { id: "Data Scientist with Python", en: "Data Scientist with Python" },
+      org: "DataCamp",
+      text: { id: "Menganalisis dataset penjualan rumah: mencari nilai hilang, membersihkan dan mengagregasi data, lalu menerapkan machine learning dasar (random forest dan regresi linier) untuk memprediksi harga jual rumah.",
+              en: "Analysed a house-sales dataset: found missing values, cleaned and aggregated the data, then applied basic machine learning (random forest and linear regression) to predict house sale prices." },
+      tags: ["Python", "Random forest", "Linear regression"] },
+
+    { track: "programming",
+      period: { id: "Perkuliahan", en: "Coursework" },
+      title: { id: "Filogenetika dan filogenomik", en: "Phylogenetics and phylogenomics" },
+      org: { id: "Biologi, Universitas Indonesia", en: "Biology, Universitas Indonesia" },
+      text: { id: "Rekonstruksi pohon filogenetik di MEGA XI dan analisis genom utuh dengan TYGS dan Proksee, serta pengantar metagenomik dan filogenomik.",
+              en: "Phylogenetic tree reconstruction in MEGA XI and whole-genome analysis with TYGS and Proksee, plus an introduction to metagenomics and phylogenomics." },
+      tags: ["MEGA XI", "TYGS", "Proksee"] },
+
+    /* ---------- Wet lab ---------- */
+    { track: "wetlab",
+      period: { id: "Jan – Agu 2026", en: "Jan – Aug 2026" },
+      title: { id: "Magang Quality Control", en: "Quality Control Intern" },
+      org: { id: "PT Prodia Stem Cell (ProSTEM), Jakarta Pusat", en: "PT Prodia Stem Cell (ProSTEM), Central Jakarta" },
+      text: { id: "Mengoperasikan flow cytometry untuk uji sitokin produk bebas sel, uji CD34, dan imunofenotipe (4 bulan), menjalankan uji validasi untuk sertifikasi BPOM (mikoplasma, BCA, diferensiasi, pemantauan kultur sel setelah produksi), dan memantau pertumbuhan mikroba setiap hari. Untuk tim riset, mengerjakan kultur sel (thawing, seeding, penggantian medium, panen), membuat 10+ stok cryovial, dan membantu ELISA, CCK-8, MTT, serta pewarnaan DAPI/PI.",
+              en: "Operated flow cytometry for the cytokine test on a cell-free product, the CD34 test, and immunophenotyping (4 months), ran validation tests for BPOM certification (mycoplasma, BCA, differentiation, post-production cell culture monitoring), and monitored microbial growth daily. For the research team, handled cell culture (thawing, seeding, medium change, harvest), prepared 10+ cryovial stocks, and assisted with ELISA, CCK-8, MTT, and DAPI/PI staining." },
+      tags: ["Flow cytometry", "Mycoplasma", "BCA assay", "Cell culture", "ELISA", "CCK-8 / MTT"] },
+
+    { track: "wetlab",
+      period: { id: "Okt – Des 2026", en: "Oct – Dec 2026" },
+      title: { id: "Mahasiswa laboratorium: bioproses hulu dan hilir", en: "Laboratory student: upstream and downstream bioprocessing" },
+      org: "Bioengineering 2026 · Daewoong Foundation (Lab IDF)",
+      text: { id: "Hulu: protein rekombinan FGF yang diekspresikan di E. coli, dari sterilisasi medium dan skala labu sampai fermentor, pemanenan sel, dan kontrol kualitas SDS-PAGE. Hilir: pengepakan kolom, kromatografi preparatif, UF/DF (permeabilitas air kaset dan diafiltrasi yang dipantau lewat konduktivitas), HPLC, dan uji A660 untuk perolehan protein, dengan rhBMP-2 sebagai protein target.",
+              en: "Upstream: recombinant FGF expressed in E. coli, from medium sterilisation and flask-scale culture to the fermentor, cell recovery, and SDS-PAGE quality control. Downstream: column packing, preparative chromatography, UF/DF (cassette water permeability and conductivity-tracked diafiltration), HPLC, and an A660 recovery assay, with rhBMP-2 as the protein of interest." },
+      tags: ["Fermentation", "Chromatography", "UF/DF", "HPLC", "SDS-PAGE"] },
+
+    { track: "wetlab",
+      period: { id: "Nov 2026", en: "Nov 2026" },
+      title: { id: "Praktikum Sel Punca dan Penyuntingan Gen", en: "Stem Cell and Gene Editing practical" },
+      org: { id: "Kurikulum gabungan UI–Daewoong (Regenerative Medicine Technology)", en: "UI–Daewoong joint curriculum (Regenerative Medicine Technology)" },
+      text: { id: "Kultur sel punca mesenkimal (teknik aseptik, thawing, penghitungan dan viabilitas, subkultur) serta eksperimen CRISPR-Cas9 dengan tiga kondisi, ekstraksi gDNA, dan kontrol kualitas memakai NanoDrop.",
+              en: "Mesenchymal stem cell culture (aseptic technique, thawing, counting and viability, subculture) and a three-condition CRISPR-Cas9 experiment with gDNA extraction and NanoDrop quality control." },
+      tags: ["MSC", "CRISPR-Cas9", "NanoDrop"] },
+
+    { track: "wetlab",
+      period: { id: "Jun – Des 2026", en: "Jun – Dec 2026" },
+      title: { id: "Asisten praktikum Biologi Molekuler", en: "Teaching Assistant, Molecular Biology" },
+      org: { id: "Biologi UI · paruh waktu", en: "Biology UI · part-time" },
+      text: { id: "Membimbing 4 mahasiswa pada praktikum biologi molekuler: isolasi DNA dari E. coli dan S. epidermidis, isolasi RNA dengan CTAB dari H. rosa-sinensis, isolasi protein dari kasein, amplifikasi DNA dengan PCR, lalu kontrol kualitas dengan elektroforesis gel dan SDS-PAGE. Menyiapkan praktikum serta menilai laporan, proyek akhir, dan ujian tengah dan akhir semester.",
+              en: "Guided 4 students through the molecular biology practicum: DNA isolation from E. coli and S. epidermidis, CTAB RNA isolation from H. rosa-sinensis, protein isolation from casein, DNA amplification by PCR, then quality control with gel electrophoresis and SDS-PAGE. Prepared the sessions and graded lab reports, the final project, and mid-term and final exams." },
+      tags: ["DNA/RNA isolation", "PCR", "Gel electrophoresis", "SDS-PAGE"] },
+
+    { track: "wetlab",
+      period: { id: "Jun – Des 2025", en: "Jun – Dec 2025" },
+      title: { id: "Asisten praktikum Genetika", en: "Teaching Assistant, Genetics" },
+      org: { id: "Biologi UI · paruh waktu", en: "Biology UI · part-time" },
+      text: { id: "Membimbing 5 mahasiswa pada praktikum genetika: hukum Mendel pada D. melanogaster (mutasi warna mata dan tubuh), kromosom politen dan badan Barr, mitosis dan meiosis pada akar bawang dan genitalia, kariotiping, serta pigmen mata dengan kromatografi TLC. Mengoordinasi 20 asisten praktikum dan menilai laporan, proyek akhir, serta ujian.",
+              en: "Guided 5 students through the genetics practicum: Mendel's laws in D. melanogaster (eye and body colour mutations), polytene chromosomes and Barr bodies, mitosis and meiosis in onion root and genitalia, karyotyping, and eye pigments by TLC. Coordinated 20 practicum assistants and graded reports, the final project, and exams." },
+      tags: ["Drosophila genetics", "Karyotyping", "TLC"] },
+
+    { track: "wetlab",
+      period: { id: "Jun – Jul 2025", en: "Jun – Jul 2025" },
+      title: { id: "Asisten riset: kultur alga", en: "Research Assistant: algae culture" },
+      org: { id: "Biologi UI, penelitian alga · paruh waktu", en: "Biology UI, algae research · part-time" },
+      text: { id: "Membantu mengkultur alga di medium BG-11 setelah isolasi dari lingkungan danau, dan memantau pertumbuhan selnya untuk penelitian.",
+              en: "Helped culture algae in BG-11 medium after isolation from a lake environment, and monitored cell growth for the research." } }
   ],
 
-  skills: [
-    { name: "HTML & CSS",                level: 95 },
-    { name: "JavaScript / TypeScript",   level: 90 },
-    { name: "React & Next.js",           level: 88 },
-    { name: "TensorFlow",                level: 85 },
-    { name: "UI/UX (Figma)",             level: 80 },
-    { name: "PostgreSQL & MongoDB",      level: 78 },
-    { name: "Docker & CI/CD",            level: 65 }
+  /* Kompetensi per bidang (tanpa persentase, supaya tidak ada angka yang tidak bisa dibuktikan) */
+  skills: {
+    programming: [
+      { id: "Klasifikasi citra medis",                            en: "Medical image classification" },
+      { id: "Transfer learning dan fine-tuning",                  en: "Transfer learning and fine-tuning" },
+      { id: "Ensemble model dan penyetelan ambang",               en: "Model ensembling and threshold tuning" },
+      { id: "API model (FastAPI) dan antarmuka web",              en: "Model APIs (FastAPI) and web interfaces" },
+      { id: "Python (NumPy, Matplotlib, Seaborn, scikit-learn)",  en: "Python (NumPy, Matplotlib, Seaborn, scikit-learn)" },
+      { id: "R dan Bioconductor",                                 en: "R and Bioconductor" },
+      { id: "Bash dan SQL (analisis data)",                       en: "Bash and SQL (data analysis)" },
+      { id: "Analisis RNA-seq dan ekspresi diferensial",          en: "RNA-seq and differential expression analysis" },
+      { id: "Analisis jalur dan pengayaan fungsi",                en: "Pathway and functional enrichment analysis" },
+      { id: "Analisis sekuens dan filogenetika",                  en: "Sequence analysis and phylogenetics" },
+      { id: "Microsoft Office (Excel: fungsi, grafik, pivot table)", en: "Microsoft Office (Excel: functions, charts, pivot tables)" }
+    ],
+    wetlab: [
+      { id: "Teknik aseptik dan kultur sel",                      en: "Aseptic technique and cell culture" },
+      { id: "Penanganan MSC: thawing, subkultur, panen",          en: "MSC handling: thawing, passaging, harvesting" },
+      { id: "Sitometri alir dan imunofenotipe",                   en: "Flow cytometry and immunophenotyping" },
+      { id: "Uji mikoplasma, BCA, dan diferensiasi",              en: "Mycoplasma, BCA, and differentiation assays" },
+      { id: "Pemantauan sterilitas dan pertumbuhan mikroba",      en: "Sterility and microbial growth monitoring" },
+      { id: "ELISA, CCK-8, MTT, dan pewarnaan DAPI/PI",           en: "ELISA, CCK-8, MTT, and DAPI/PI staining" },
+      { id: "Isolasi DNA, RNA, dan protein; PCR",                 en: "DNA, RNA, and protein isolation; PCR" },
+      { id: "Elektroforesis gel dan SDS-PAGE",                    en: "Gel electrophoresis and SDS-PAGE" },
+      { id: "Transfeksi CRISPR-Cas9 dan ekstraksi gDNA",          en: "CRISPR-Cas9 transfection and gDNA extraction" },
+      { id: "Kromatografi, UF/DF, dan analisis HPLC",             en: "Chromatography, UF/DF, and HPLC analysis" }
+    ]
+  },
+
+  /* Organisasi, kepanitiaan, dan kegiatan pengajaran (di luar dua bidang). Kosongkan ([]) untuk menyembunyikan. */
+  organizations: [
+    { period: { id: "Jun – Des 2026", en: "Jun – Dec 2026" },
+      title: { id: "Pengajar kolaborasi TKA Biologi", en: "Collaboration Teaching, TKA Biology" },
+      org: { id: "MAN 4 Depok · Biologi UI, paruh waktu", en: "MAN 4 Depok · Biology UI, part-time" },
+      text: { id: "Bersama dosen koordinator, membantu menyiapkan 14 materi ajar dalam format pptx dan pdf (100+ slide). Sesekali bertukar peran dengan dosen koordinator untuk mengajar daring selama 1 jam 30 menit.",
+              en: "With the coordinator lecturer, helped prepare 14 teaching topics in pptx and pdf (100+ slides). At times switched roles with the coordinator lecturer to teach online for 1 hour 30 minutes." } },
+    { period: { id: "2024 – sekarang", en: "2024 – present" },
+      title: { id: "Staf Organizer, PnK", en: "Staff Organizer, PnK" },
+      org: { id: "Department Academy & Science · himpunan mahasiswa Biologi", en: "Department Academy & Science · Biology student association" },
+      text: { id: "Project Officer PKM MABA 2024 dan BIOINFO 2024 (membuat infografis), Wakil Project Officer PROPIL (pelatihan soft skill, 132 peserta), serta Bendahara departemen dan PIC pencarian peserta untuk lomba debat bahasa Inggris OIM MIPA.",
+              en: "Project Officer for PKM MABA 2024 and BIOINFO 2024 (creating infographics), Vice Project Officer for PROPIL (soft-skill training, 132 participants), and department Treasurer and PIC for finding participants for the OIM MIPA English debate competition." } },
+    { period: { id: "Jul 2024 – sekarang", en: "Jul 2024 – present" },
+      title: { id: "Kepala Divisi Eksplorasi", en: "Head of Exploration Division" },
+      org: { id: "OMPT-Canopy · organisasi mahasiswa pecinta tumbuhan", en: "OMPT-Canopy · student plant-lovers organization" },
+      text: { id: "Membuat dan mengirim surat izin kegiatan serta proposal ke bagian kemahasiswaan, dan mengatur lokasi pengamatan tumbuhan di lapangan.",
+              en: "Prepared and sent event permit letters and proposals to the student affairs office, and arranged field sites for plant observation." } },
+    { period: { id: "Okt – Des 2025", en: "Oct – Dec 2025" },
+      title: { id: "Kepala Divisi Logistik", en: "Head of Logistics Division" },
+      org: { id: "BioCares 2025 · seminar fakultas Biologi", en: "BioCares 2025 · Biology seminar" },
+      text: { id: "Mengoordinasi pengadaan, penyimpanan, dan distribusi perlengkapan laboratorium dan lapangan; mengelola inventaris, anggaran, dan komunikasi dengan vendor; serta memimpin tim logistik.",
+              en: "Coordinated procurement, storage, and distribution of lab and field supplies; managed inventory, budget, and vendor communication; and led the logistics team." } },
+    { period: { id: "Jul 2024 – Jan 2025", en: "Jul 2024 – Jan 2025" },
+      title: { id: "Staf Ahli Olimpiade Biologi", en: "Expert Staff, Biology Olympiad" },
+      org: "BIOFEST 13 · FMIPA Biologi UI",
+      text: { id: "Menyusun masing-masing 9 soal olimpiade untuk final dan penyisihan SMP dan SMA, serta menjadi penilai final SMA dengan 6 kelompok peserta pada hari-H.",
+              en: "Wrote 9 olympiad questions each for the SMP and SMA finals and elimination rounds, and assessed the SMA final with 6 participant groups on the day." } },
+    { period: { id: "Jul – Des 2024", en: "Jul – Dec 2024" },
+      title: { id: "Wakil Olimpiade Biologi", en: "Deputy, Biology Olympiad" },
+      org: "UISO 2024 · UI Science Olympiad",
+      text: { id: "Mengelola 2.360 data peserta olimpiade biologi dan 50 peserta setelah penyisihan di lokasi, serta menjadi penanggung jawab lapangan pada hari-H.",
+              en: "Managed 2,360 participant submissions for the biology olympiad and 50 participants after the on-site elimination, and was the on-site person in charge on the day." } },
+    { period: { id: "Okt – Des 2024", en: "Oct – Dec 2024" },
+      title: { id: "Staf dan Master of Ceremony", en: "Staff and Master of Ceremony" },
+      org: { id: "PDB · pengenalan departemen untuk mahasiswa baru", en: "PDB · department introduction for new students" },
+      text: { id: "MC pada acara “Mental Health” dan “Pengenalan UKMD”, serta menyusun ToR, cue card, dan kebutuhan MC lainnya.",
+              en: "MC for the “Mental Health” and “Pengenalan UKMD” events, and prepared the ToR, cue cards, and other MC materials." } }
   ],
 
-  /* category: web | mobile | design | api */
+  /* by = pihak yang tertera di sertifikat atau penyelenggara. */
+  awards: [
+    { year: "2026", title: { id: "Finalis Mahasiswa Berprestasi (MAPRES 2026)", en: "Finalist, Outstanding Student of the Year (MAPRES 2026)" },
+      by: { id: "Dekan FMIPA", en: "Dean of Faculty MIPA" } },
+    { year: "2025", title: { id: "Finalis Olimpiade Biologi Nasional (ONMIPA 2025)", en: "Finalist, National Biology Olympiad (ONMIPA 2025)" },
+      by: "Kemendikti" },
+    { year: "2025", title: { id: "Finalis PKM-GFT (OIM MIPA 2025)", en: "Finalist, PKM-GFT (OIM MIPA 2025)" },
+      by: { id: "Ketua BEM FMIPA UI", en: "Head of BEM FMIPA UI" } },
+    { year: "2025", title: { id: "Finalis Lomba Esai Berpikir Kritis (UNESA 2025)", en: "Finalist, Critical Thinking Essay Competition (UNESA 2025)" },
+      by: { id: "Pembina SMARTVATION", en: "Advisor of SMARTVATION" } },
+    { year: "2025", title: { id: "Juara 1 Lomba Esai Berpikir Kritis (OIM MIPA 2025)", en: "1st place, Critical Thinking Essay Competition (OIM MIPA 2025)" },
+      by: { id: "Ketua BEM FMIPA UI", en: "Head of BEM FMIPA UI" } },
+    { year: "2024", title: { id: "Juara 2 Lomba Esai Berpikir Kritis (OIM MIPA 2024)", en: "2nd place, Critical Thinking Essay Competition (OIM MIPA 2024)" },
+      by: { id: "Ketua BEM FMIPA UI", en: "Head of BEM FMIPA UI" } },
+    { year: "2024", title: { id: "Runner-up Lomba Esai Berpikir Kritis (OIM UI 2024)", en: "Runner-up, Critical Thinking Essay Competition (OIM UI 2024)" },
+      by: { id: "Ketua BEM UI", en: "Head of BEM UI" } }
+  ],
+
+  /* Nomor ID sertifikat sengaja tidak ditampilkan. */
+  certifications: [
+    { title: { id: "Nextflow (sertifikat penyelesaian)", en: "Nextflow (certificate of completion)" }, issuer: "Kalbe Digital University" },
+    { title: { id: "Associate Data Analyst", en: "Associate Data Analyst" }, issuer: "DataCamp" },
+    { title: { id: "Data Analytics (mini course)", en: "Data Analytics (mini course)" }, issuer: "RevoU" },
+    { title: { id: "Associate Data Scientist", en: "Associate Data Scientist" }, issuer: "DataCamp" },
+    { title: { id: "Bioconductor R, eksplorasi data Python, dan AWS (sertifikat penyelesaian)", en: "Bioconductor R, Python data exploration, and AWS (certificates of completion)" }, issuer: "DataCamp" },
+    { title: { id: "Logika pemrograman, Dasar AI, dan Python", en: "Logic programming, Basic AI, and Python" }, issuer: "Dicoding" }
+  ],
+
+  languages: [
+    { name: { id: "Bahasa Inggris", en: "English" },
+      level: { id: "EPT UI 587/677 (setara TOEFL ITP)", en: "EPT UI 587/677 (TOEFL ITP equivalent)" } },
+    { name: { id: "Bahasa Indonesia", en: "Indonesian" },
+      level: { id: "UKBI: Sangat Unggul", en: "UKBI: Sangat Unggul" } }
+  ],
+
+  /* track: "programming" | "wetlab"
+     category: programming → ai | data | bioinfo | web   ·   wetlab → qc | cell | molecular | bioprocess
+     highlights (opsional): angka ringkas di jendela detail. tech: teknologi atau metode. */
   projects: [
-    { id: "warung-pintar", category: "web", year: 2025, cover: "Folders/assets/img/project-1.jpg",
-      title: { id: "Warung Pintar", en: "Warung Pintar" },
-      summary: { id: "Aplikasi kasir dan stok barang untuk warung dan toko kelontong.",
-                 en: "Point-of-sale and inventory app for small grocery shops." },
-      description: { id: "Warung Pintar membantu pemilik toko mencatat penjualan, memantau stok, dan melihat laporan harian dari satu layar. Aplikasi tetap berjalan saat internet putus dan menyinkronkan data begitu tersambung lagi. Saat ini dipakai oleh lebih dari 120 toko.",
-                      en: "Warung Pintar lets shop owners record sales, track stock, and read daily reports from a single screen. It keeps working offline and syncs once the connection returns. More than 120 shops use it today." },
-      tech: ["React", "Node.js", "PostgreSQL", "PWA"],
-      links: { demo: "https://example.com/", repo: "https://github.com/" } },
+    /* ---------- Programming ---------- */
+    { id: "busi-detection", track: "programming", category: "ai", year: 2026, cover: "Folders/assets/img/covers/busi.svg",
+      title: { id: "Triase USG Payudara (BUSI Detection)", en: "Breast Ultrasound Triage (BUSI Detection)" },
+      summary: { id: "AI yang memilah USG payudara menjadi benign, malignant, atau normal agar kasus yang dicurigai ganas naik ke atas daftar kerja radiolog.",
+                 en: "AI that sorts breast ultrasound scans into benign, malignant, or normal so suspected malignant cases rise to the top of the radiologist's worklist." },
+      description: { id: "Dibuat untuk kasus RS Beeonic pada ASBE UI Mini Study Case Competition 2026. Model memakai EfficientNet-B0 berbobot ImageNet yang dilatih dua tahap (kepala klasifikasi, lalu fine-tuning), ditambah dekoder segmentasi lesi yang hanya dipakai saat pelatihan. Sistem akhirnya adalah ensemble tiga model dengan flip test-time augmentation dan ambang malignant yang disetel pada data validasi. Model dilayani lewat FastAPI (satu permintaan bisa memilah hingga 20 gambar) dan antarmuka web dengan daftar kerja terurut, overlay lesi, serta ekspor CSV. Ini alat bantu keputusan, bukan diagnosis: radiolog tetap memeriksa setiap gambar. Data berasal dari satu sumber (dataset BUSI), angka diukur pada 117 gambar uji sehingga selang kepercayaannya lebar, dan hasilnya perlu dikonfirmasi pada data rumah sakit.",
+                      en: "Built for the RS Beeonic case at the ASBE UI Mini Study Case Competition 2026. The model is an ImageNet-pretrained EfficientNet-B0 trained in two stages (classification head, then fine-tuning), plus a lesion-segmentation decoder used only during training. The final system is an ensemble of three models with flip test-time augmentation and a malignant threshold tuned on the validation set. It is served through FastAPI (one request can sort up to 20 images) and a web interface with a sorted worklist, lesion overlay, and CSV export. It is decision support, not a diagnosis: a radiologist still reviews every image. The data comes from a single source (the BUSI dataset), the numbers are measured on 117 test images so confidence intervals are wide, and the results need confirming on hospital data." },
+      highlights: [
+        { value: { id: "0,846", en: "0.846" }, label: { id: "Akurasi (data uji)", en: "Test accuracy" } },
+        { value: { id: "0,806", en: "0.806" }, label: { id: "Recall malignant", en: "Malignant recall" } },
+        { value: { id: "0,838", en: "0.838" }, label: { id: "Macro F1", en: "Macro F1" } }
+      ],
+      tech: ["Python", "TensorFlow / Keras", "EfficientNet-B0", "FastAPI", "Google Colab"],
+      links: { repo: "https://github.com/Bimo-Hadi/BUSI_Detection" } },
 
-    { id: "rute-kita", category: "mobile", year: 2025, cover: "Folders/assets/img/project-2.jpg",
-      title: { id: "Rute Kita", en: "Rute Kita" },
-      summary: { id: "Perencana perjalanan komuter dengan estimasi waktu tempuh nyata.",
-                 en: "Commuter route planner with realistic travel-time estimates." },
-      description: { id: "Rute Kita menggabungkan jadwal kereta, bus, dan angkutan daring untuk menyusun perjalanan harian. Notifikasi memberi tahu pengguna kalau ada gangguan di rute langganan mereka.",
-                      en: "Rute Kita combines train, bus, and ride-hailing schedules into daily commutes. Notifications warn users about disruptions on their regular routes." },
-      tech: ["React Native", "TypeScript", "Firebase"],
-      links: { demo: "https://example.com/", repo: "" } },
+    { id: "minirevou-data", track: "programming", category: "data", year: 2026, cover: "Folders/assets/img/covers/revou.svg",
+      title: { id: "Visualisasi Pendanaan Proyek (MiniRevoU)", en: "Project Funding Visualization (MiniRevoU)" },
+      summary: { id: "Grafik untuk melihat kontraktor mana yang menerima dana proyek infrastruktur dan bagaimana dana tersebar.",
+                 en: "Charts showing which contractors receive infrastructure project funding and how it is distributed." },
+      description: { id: "Latihan analisis data pada MiniRevoU. Datasetnya memuat proyek infrastruktur (drainase, jembatan, gedung, flyover) lengkap dengan lokasi, tanggal mulai dan selesai, anggaran, dan kontraktor. Alurnya: pengumpulan, pembersihan, pengolahan, lalu evaluasi data, dengan tujuan merancang grafik pendanaan per kontraktor. Wawasan yang dikejar: pendanaan yang lebih tepat sasaran ke kontraktor tepercaya, dan data sebaran dana yang bisa membantu kontraktor berdana kecil meningkatkan daya saingnya.",
+                      en: "A data analysis exercise from MiniRevoU. The dataset covers infrastructure projects (drainage, bridges, buildings, flyovers) with location, start and end dates, budget, and contractor. The workflow was data collection, cleaning, processing, and evaluation, aimed at designing charts of funding by contractor. The insight pursued: funding that reaches trustworthy contractors more accurately, and distribution data that could help low-funded contractors become more competitive." },
+      tech: ["Data cleaning", "Data visualization"],
+      links: { repo: "https://github.com/Bimo-Hadi/2611_MiniRevoU" } },
 
-    { id: "kopi-senja", category: "design", year: 2024, cover: "Folders/assets/img/project-3.jpg",
-      title: { id: "Kopi Senja", en: "Kopi Senja" },
-      summary: { id: "Identitas merek dan toko daring untuk roastery lokal.",
-                 en: "Brand identity and online shop for a local coffee roastery." },
-      description: { id: "Proyek ini mencakup logo, palet warna, tipografi, kemasan, dan halaman toko daring. Penjualan daring naik 2,3 kali lipat dalam tiga bulan setelah peluncuran.",
-                      en: "The project covers logo, colour palette, typography, packaging, and an online shop. Online sales grew 2.3x within three months of launch." },
-      tech: ["Figma", "Branding", "Shopify"],
-      links: { demo: "https://example.com/", repo: "" } },
+    { id: "omicslite-rnaseq", track: "programming", category: "bioinfo", year: 2026, cover: "Folders/assets/img/covers/omicslite.svg",
+      title: { id: "Modul Pelatihan RNA-seq Virus Dengue (OmicsLite)", en: "Dengue Virus RNA-seq Training Module (OmicsLite)" },
+      summary: { id: "Modul pelatihan transkriptomik untuk komunitas bioinformatika OmicsLite, dengan survei sebelum dan sesudah pelatihan.",
+                 en: "A transcriptomics training module for the OmicsLite bioinformatics community, with surveys before and after the training." },
+      description: { id: "Dibuat sebagai relawan Divisi Riset dan Kurikulum komunitas bioinformatika OmicsLite (Des 2025 – Mar 2026). Saya meriset basis data bioinformatika, menyusun kerangka belajar bioinformatika berbasis proyek, dan membuat materi belajar singkat yang mudah diakses di GitHub (R) untuk 400+ peserta. Untuk pelatihan riset translasional, saya merancang modul RNA-seq virus dengue. Survei sebelum dan sesudah pelatihan menunjukkan peningkatan proporsi peserta yang melaporkan tingkat pemahaman “paham” tentang proyek transkriptomik (hingga 50% dari seluruh peserta).",
+                      en: "Made as a volunteer in the Research and Curriculum Division of the OmicsLite bioinformatics community (Dec 2025 – Mar 2026). I researched bioinformatics databases, developed a project-based bioinformatics learning framework, and produced concise, accessible learning materials on GitHub (R) for 400+ participants. For translational research training, I designed an RNA-seq module on dengue virus. Surveys before and after the training showed a higher share of participants reporting an “understood” level of knowledge about transcriptomics projects (up to 50% of participants)." },
+      highlights: [
+        { value: "400+", label: { id: "Peserta program", en: "Program participants" } }
+      ],
+      tech: ["R", "RNA-seq", "GitHub"] },
 
-    { id: "sigap-api", category: "api", year: 2024, cover: "Folders/assets/img/project-4.jpg",
-      title: { id: "Sigap API", en: "Sigap API" },
-      summary: { id: "API peringatan dini banjir dan cuaca ekstrem untuk aplikasi pihak ketiga.",
-                 en: "Early-warning API for floods and extreme weather, built for third-party apps." },
-      description: { id: "Sigap API mengolah data sensor dan prakiraan cuaca menjadi peringatan yang bisa dipakai aplikasi lain lewat REST dan webhook. Dokumentasinya lengkap dengan contoh kode dan sandbox gratis.",
-                      en: "Sigap API turns sensor and forecast data into alerts other apps can consume via REST and webhooks. It ships with full docs, code samples, and a free sandbox." },
-      tech: ["Node.js", "PostgreSQL", "Docker", "OpenAPI"],
-      links: { demo: "https://example.com/", repo: "https://github.com/" } },
+    { id: "bioinformatics-course", track: "programming", category: "bioinfo", year: 2025, cover: "Folders/assets/img/covers/bioinfo.svg",
+      title: { id: "Proyek Mata Kuliah Bioinformatika (nilai A)", en: "Bioinformatics Course Projects (Grade A)" },
+      summary: { id: "Dari analisis sekuens dengan BLAST sampai gen terekspresi berbeda pada pasien dengue dan pohon filogenetik.",
+                 en: "From BLAST sequence analysis to differentially expressed genes in dengue patients and phylogenetic trees." },
+      description: { id: "Proyek dari mata kuliah Bioinformatika (Biologi FMIPA UI, Jan–Jun 2025, nilai A). Isinya: analisis sekuens gen dan asam amino dari tiga dataset dengan BLASTN, BLASTP, BLASTX, dan TBLASTX; perbandingan genom mitokondria dan kloroplas dengan MAUVE untuk melihat kompleksitas evolusi kedua organel; analisis gen terekspresi berbeda pada 26 pasien dengue (ND, DF, DHF) dengan GEO, g:Profiler, dan KEGG Pathway, lengkap dengan heatmap gen naik dan turun, pemodelan jalur, dan pengelompokan fungsi gen di R; evaluasi parameter primer forward dan reverse BRCA1 manusia dengan Primer3; pemangkasan dan perakitan kontig dari sekuens Sanger dengan BioEdit; analisis metabolit sekunder Kitasatospora setae KM-6054 dengan antiSMASH 8.0; dan pohon filogenetik di MEGA dengan beberapa metode (maximum likelihood, minimum evolution, Bayesian, NJ, dan UPGMA).",
+                      en: "Projects from the Bioinformatics course (Biology FMIPA UI, Jan – Jun 2025, Grade A). They covered gene and amino acid sequence analysis on three datasets with BLASTN, BLASTP, BLASTX, and TBLASTX; a comparison of mitochondrial and chloroplast genomes with MAUVE to see how the two organelles evolved; differential expression in 26 dengue patients (ND, DF, DHF) with GEO, g:Profiler, and KEGG Pathway, including R heatmaps of up- and down-regulated genes, pathway modelling, and clustering of gene functions; evaluation of forward and reverse primer parameters for human BRCA1 with Primer3; trimming and contig assembly of Sanger sequences with BioEdit; secondary-metabolite analysis of Kitasatospora setae KM-6054 with antiSMASH 8.0; and phylogenetic trees in MEGA with several methods (maximum likelihood, minimum evolution, Bayesian, NJ, and UPGMA)." },
+      highlights: [
+        { value: "A", label: { id: "Nilai mata kuliah", en: "Course grade" } },
+        { value: "26", label: { id: "Pasien dengue (ND, DF, DHF)", en: "Dengue patients (ND, DF, DHF)" } },
+        { value: "3", label: { id: "Dataset sekuens (BLAST)", en: "Sequence datasets (BLAST)" } }
+      ],
+      tech: ["BLAST", "MAUVE", "GEO", "g:Profiler", "KEGG", "R", "Primer3", "BioEdit", "antiSMASH", "MEGA"] },
 
-    { id: "belajar-yuk", category: "web", year: 2023, cover: "Folders/assets/img/project-5.jpg",
-      title: { id: "Belajar Yuk", en: "Belajar Yuk" },
-      summary: { id: "Dasbor belajar daring dengan kuis, progres, dan forum diskusi.",
-                 en: "Online learning dashboard with quizzes, progress tracking, and discussion forums." },
-      description: { id: "Platform belajar untuk SMA dengan kuis adaptif, pelacak progres, dan forum tanya jawab. Dirancang agar ringan di ponsel dengan kuota terbatas.",
-                      en: "A learning platform for high schools with adaptive quizzes, progress tracking, and a Q&A forum. Designed to stay light on phones with limited data." },
-      tech: ["Next.js", "TypeScript", "Prisma", "Tailwind CSS"],
-      links: { demo: "https://example.com/", repo: "https://github.com/" } },
+    { id: "kidney-rnaseq", track: "programming", category: "bioinfo", year: 2025, cover: "Folders/assets/img/covers/rnaseq.svg",
+      title: { id: "RNA-seq Fibrosis Ginjal dengan Bioconductor", en: "Kidney Fibrosis RNA-seq with Bioconductor" },
+      summary: { id: "Ekspresi diferensial ginjal normal dan fibrosis ginjal (fokus gen SMOC2) dengan DESeq2.",
+                 en: "Differential expression between normal and fibrotic kidney (focus on SMOC2) with DESeq2." },
+      description: { id: "Proyek dari kursus RNA-seq with Bioconductor R di DataCamp (Mar–Jun 2025). Saya menelusuri alur kerja RNA-seq pada 7 dataset manusia dengan 47.729 gen (ENSG) untuk membandingkan ginjal normal dan fibrosis ginjal, dengan fokus ekspresi gen SMOC2. DESeq2 dipakai bersama shrinkage log2 fold change untuk menentukan gen yang naik dan turun, dan koreksi Benjamini–Hochberg untuk menekan hasil positif palsu.",
+                      en: "A project from the RNA-seq with Bioconductor R course on DataCamp (Mar – Jun 2025). I worked through an RNA-seq workflow on 7 human datasets with 47,729 genes (ENSG), comparing normal kidney with kidney fibrosis and focusing on SMOC2 expression. DESeq2 was used with log2 fold-change shrinkage to determine up- and down-regulated genes, and Benjamini–Hochberg correction to reduce false positives." },
+      highlights: [
+        { value: "7", label: { id: "Dataset manusia", en: "Human datasets" } },
+        { value: { id: "47.729", en: "47,729" }, label: { id: "Gen (ENSG)", en: "Genes (ENSG)" } }
+      ],
+      tech: ["R", "Bioconductor", "DESeq2", "Benjamini–Hochberg"] },
 
-    { id: "jajan-lokal", category: "mobile", year: 2023, cover: "Folders/assets/img/project-6.jpg",
-      title: { id: "Jajan Lokal", en: "Jajan Lokal" },
-      summary: { id: "Aplikasi pesan makanan dari pedagang kaki lima sekitar.",
-                 en: "Food ordering app for nearby street vendors." },
-      description: { id: "Jajan Lokal mempertemukan pedagang kaki lima dengan pembeli di sekitarnya. Pedagang bisa membuka toko dalam lima menit tanpa perangkat tambahan.",
-                      en: "Jajan Lokal connects street vendors with buyers nearby. Vendors can open a shop in five minutes with no extra hardware." },
-      tech: ["Flutter", "Firebase", "Maps API"],
-      links: { demo: "https://example.com/", repo: "" } }
+    { id: "house-price-ml", track: "programming", category: "data", year: 2025, cover: "Folders/assets/img/covers/houseprice.svg",
+      title: { id: "Prediksi Harga Rumah dengan Python", en: "House Price Prediction with Python" },
+      summary: { id: "Membersihkan data penjualan rumah dan memprediksi harga jual dengan random forest dan regresi linier.",
+                 en: "Cleaning house-sales data and predicting sale prices with random forest and linear regression." },
+      description: { id: "Proyek dari kursus Data Scientist with Python di DataCamp (Jul 2024 – Jan 2025). Dataset penjualan rumah dibersihkan (mencari nilai hilang) dan diagregasi, lalu dipakai untuk menerapkan machine learning dasar, yaitu random forest dan regresi linier, guna memprediksi harga jual rumah.",
+                      en: "A project from the Data Scientist with Python course on DataCamp (Jul 2024 – Jan 2025). A house-sales dataset was cleaned (finding missing values) and aggregated, then used to apply basic machine learning, namely random forest and linear regression, to predict house sale prices." },
+      tech: ["Python", "scikit-learn", "Random forest", "Linear regression"] },
+
+    { id: "portfolio-site", track: "programming", category: "web", year: 2026, cover: "Folders/assets/img/covers/site.svg",
+      title: { id: "Situs Portofolio Pribadi", en: "Personal Portfolio Website" },
+      summary: { id: "Situs statis dua bahasa (ID/EN) tanpa framework dan tanpa proses build.",
+                 en: "A bilingual (ID/EN) static site with no framework and no build step." },
+      description: { id: "Situs yang sedang Anda lihat. Tata letaknya (sidebar profil dan halaman bertab) terinspirasi dari vCard. Isinya dikelola dari satu berkas data, dengan tema terang dan gelap, empat warna aksen, filter dan pencarian proyek, serta tombol cetak resume ke PDF.",
+                      en: "The site you are looking at. Its layout (profile sidebar and tabbed pages) is inspired by vCard. Content is managed from a single data file, with light and dark themes, four accent colours, project filters and search, and a print-to-PDF resume button." },
+      tech: ["HTML", "CSS", "JavaScript"],
+      links: { repo: "https://github.com/Bimo-Hadi/Portfolio" } },
+
+    /* ---------- Wet lab ---------- */
+    { id: "prostem-internship", track: "wetlab", category: "qc", year: 2026, cover: "Folders/assets/img/covers/prostem.svg",
+      title: { id: "Magang Quality Control di PT Prodia Stem Cell", en: "Quality Control Internship at PT Prodia Stem Cell" },
+      summary: { id: "Januari–Agustus 2026: uji QC produk sel punca, validasi untuk sertifikasi BPOM, dan dukungan untuk tim riset.",
+                 en: "January to August 2026: QC testing of stem cell products, validation for BPOM certification, and support for the research team." },
+      description: { id: "Magang di PT Prodia Stem Cell (ProSTEM), Jakarta Pusat, pada Januari–Agustus 2026. Di bagian Quality Control saya mengoperasikan flow cytometry untuk uji sitokin produk bebas sel, uji CD34, dan imunofenotipe (4 bulan), menjalankan uji validasi reproduksibilitas untuk sertifikasi BPOM (uji mikoplasma, BCA, diferensiasi, dan pemantauan kultur sel setelah produksi), memantau pertumbuhan mikroba setiap hari, menggores kultur mikroba setiap minggu, dan mengarsipkan foto TSA/TSB. Di kegiatan riset saya membantu mengambil sampel dari cryostorage, mengerjakan kultur sel (thawing, seeding, penggantian medium, panen), membuat lebih dari 10 stok cryovial (NIH-3T3, hDPSC, polip, UC, dan sel tulang rawan), serta membantu ELISA, CCK-8, MTT, dan pewarnaan DAPI dan PI.",
+                      en: "An internship at PT Prodia Stem Cell (ProSTEM), Central Jakarta, from January to August 2026. In Quality Control I operated flow cytometry for the cytokine test on a cell-free product, the CD34 test, and immunophenotyping (4 months), ran reproducibility validation tests for BPOM certification (mycoplasma test, BCA assay, differentiation assay, and cell culture monitoring after production), monitored microbial growth every day, streaked microbial cultures weekly, and archived TSA/TSB photos. On the research side I helped retrieve samples from cryostorage, did cell culture work (thawing, seeding, medium change, harvest), prepared more than 10 cryovial stocks (NIH-3T3, hDPSC, polyp, UC, and cartilage cells), and assisted with ELISA, CCK-8, MTT, and DAPI and PI staining." },
+      highlights: [
+        { value: "4", label: { id: "Bulan mengoperasikan flow cytometry", en: "Months operating flow cytometry" } },
+        { value: "10+", label: { id: "Stok cryovial dibuat", en: "Cryovial stocks prepared" } }
+      ],
+      tech: ["Flow cytometry", "Mycoplasma testing", "BCA assay", "Differentiation assay", "Microbial monitoring", "Cell culture", "ELISA", "CCK-8 / MTT"] },
+
+    { id: "msc-culture", track: "wetlab", category: "cell", year: 2026, cover: "Folders/assets/img/covers/msc.svg",
+      title: { id: "Kultur Sel Punca Mesenkimal (MSC)", en: "Mesenchymal Stem Cell (MSC) Culture" },
+      summary: { id: "Praktikum kultur MSC dari thawing sampai panen dan penanaman ulang.",
+                 en: "MSC culture practical from thawing through harvesting and reseeding." },
+      description: { id: "Bagian dari kurikulum gabungan UI–Daewoong (Regenerative Medicine Technology: Stem Cell and Gene Editing). Alur kerjanya mencakup teknik aseptik, thawing, penghitungan sel dan viabilitas, penanaman, penggantian medium, panen dan penanaman ulang, serta pengamatan sel. Pada laporan kultur sel saya, sel di-thawing pada passage 7 dengan viabilitas 79,7% dan dipanen pertama kali pada passage 9 dengan viabilitas 91,6%.",
+                      en: "Part of the UI–Daewoong joint curriculum (Regenerative Medicine Technology: Stem Cell and Gene Editing). The workflow covered aseptic technique, thawing, cell counting and viability, seeding, medium change, harvesting and reseeding, and cell observation. In my cell culture report, cells were thawed at passage 7 with 79.7% viability and first harvested at passage 9 with 91.6% viability." },
+      highlights: [
+        { value: { id: "79,7%", en: "79.7%" }, label: { id: "Viabilitas saat thawing (P7)", en: "Viability at thaw (P7)" } },
+        { value: { id: "91,6%", en: "91.6%" }, label: { id: "Viabilitas saat panen (P9)", en: "Viability at harvest (P9)" } }
+      ],
+      tech: ["Aseptic technique", "Cell counting and viability", "Subculture", "Harvesting and reseeding"] },
+
+    { id: "crispr-editing", track: "wetlab", category: "molecular", year: 2026, cover: "Folders/assets/img/covers/crispr.svg",
+      title: { id: "Penyuntingan Gen CRISPR-Cas9", en: "CRISPR-Cas9 Gene Editing" },
+      summary: { id: "Eksperimen transfeksi Cas9 dengan tiga kondisi, ditutup dengan ekstraksi gDNA dan kontrol kualitas.",
+                 en: "A three-condition Cas9 transfection experiment, finished with gDNA extraction and quality control." },
+      description: { id: "Praktikum penyuntingan gen dari kurikulum UI–Daewoong. Desainnya tiga kondisi (CTRL, HPRT (+), dan GFP) dengan dua ulangan, total enam sumur. Volume reagen dihitung per sumur (Opti-MEM, TrueCut Cas9, CRISPRMAX), dan transfeksi dilakukan saat sel sekitar 70% konfluen tanpa debris. Setelah itu gDNA diekstraksi dan diukur dengan NanoDrop.",
+                      en: "A gene editing practical from the UI–Daewoong curriculum. The design had three conditions (CTRL, HPRT (+), and GFP) in duplicate, six wells in total. Reagent volumes were calculated per well (Opti-MEM, TrueCut Cas9, CRISPRMAX), and transfection was done when cells were about 70% confluent with no debris. gDNA was then extracted and measured on a NanoDrop." },
+      highlights: [
+        { value: "3 × 2", label: { id: "Kondisi × ulangan", en: "Conditions × replicates" } },
+        { value: { id: "2,08–2,10", en: "2.08–2.10" }, label: { id: "Rasio A260/A280", en: "A260/A280 ratio" } },
+        { value: { id: "415–1.040", en: "415–1,040" }, label: { id: "Hasil gDNA (ng/µL)", en: "gDNA yield (ng/µL)" } }
+      ],
+      tech: ["Cas9 transfection", "gDNA extraction", "NanoDrop QC"] },
+
+    { id: "rhbmp2-purification", track: "wetlab", category: "bioprocess", year: 2026, cover: "Folders/assets/img/covers/rhbmp2.svg",
+      title: { id: "Pemurnian rhBMP-2 dengan SP Sepharose", en: "rhBMP-2 Purification on SP Sepharose" },
+      summary: { id: "Praktikum pemurnian protein rekombinan dengan resin penukar kation dan analisis kemurnian RP-HPLC.",
+                 en: "Recombinant protein purification practical on a cation-exchange resin, with RP-HPLC purity analysis." },
+      description: { id: "Praktikum kelompok untuk memurnikan rhBMP-2 (recombinant human bone morphogenetic protein 2) dengan resin SP Sepharose. Saya mengerjakan lembar perhitungan untuk kesesuaian sistem (system suitability) dan kemurnian dari data RP-HPLC.",
+                      en: "A group practical on purifying rhBMP-2 (recombinant human bone morphogenetic protein 2) with SP Sepharose resin. I worked on the spreadsheet for system suitability and purity calculations from the RP-HPLC data." },
+      tech: ["Ion-exchange chromatography", "RP-HPLC", "System suitability"] },
+
+    { id: "ufdf-training", track: "wetlab", category: "bioprocess", year: 2026, cover: "Folders/assets/img/covers/ufdf.svg",
+      title: { id: "Pelatihan Filtrasi Aliran Tangensial (UF/DF)", en: "Tangential Flow Filtration (UF/DF) Training" },
+      summary: { id: "Mengukur permeabilitas kaset dan memantau diafiltrasi lewat konduktivitas.",
+                 en: "Measuring cassette permeability and tracking diafiltration by conductivity." },
+      description: { id: "Pelatihan UF/DF dalam tiga bagian: menentukan normalized water permeability (NWP) kaset, diafiltrasi air ke NaOH 0,05 M, lalu menjawab pertanyaan laporan. Pada bagian diafiltrasi, volume awal 50 mL dan konduktivitas dicuplik sampai 5 diavolume, lalu dibandingkan dengan kurva prediksi.",
+                      en: "A UF/DF training in three parts: determining the cassette's normalized water permeability (NWP), diafiltering water into 0.05 M NaOH, and answering the report questions. In the diafiltration part, the starting volume was 50 mL and conductivity was sampled up to 5 diavolumes, then compared with the predicted curve." },
+      highlights: [
+        { value: "5 DV", label: { id: "Diavolume dicuplik", en: "Diavolumes sampled" } },
+        { value: "50 mL", label: { id: "Volume awal (V0)", en: "Starting volume (V0)" } },
+        { value: { id: "10,4 mS/cm", en: "10.4 mS/cm" }, label: { id: "Konduktivitas NaOH 0,05 M", en: "0.05 M NaOH conductivity" } }
+      ],
+      tech: ["TFF (UF/DF)", "NWP", "Conductivity", "Excel"] }
   ],
 
   /* category: frontend | backend | career */

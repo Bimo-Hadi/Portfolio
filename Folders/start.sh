@@ -1,5 +1,6 @@
 #!/usr/bin/env sh
-cd "$(dirname "$0")" || exit 1
+# index.html ada satu tingkat di atas folder ini
+cd "$(dirname "$0")/.." || exit 1
 PORT=8080
 if command -v python3 >/dev/null 2>&1; then PY=python3
 elif command -v python >/dev/null 2>&1; then PY=python
