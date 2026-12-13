@@ -1,0 +1,24 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# Backups and scratch
+*.bak
+*.orig
+*.tmp
+*.log
+
+# Secrets and local config
+.env
+.env.*
+
+# Dependencies and build output (not used now, kept for the future)
+node_modules/
+dist/
