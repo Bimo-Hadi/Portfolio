@@ -39,7 +39,7 @@
     counted: false
   };
 
-  var PAGES = ['about', 'resume', 'portfolio', 'blog', 'contact'];
+  var PAGES = ['about', 'portfolio', 'experiences', 'organizations', 'resume', 'blog', 'contact'];
   var ACCENTS = ['iris', 'mint', 'amber', 'rose'];
 
   /* Ambil teks dua bahasa: { id, en } atau string biasa */
@@ -134,7 +134,10 @@
 
   /* ---------- About ---------- */
   function renderAbout() {
-    $('#about-text').innerHTML = S.about.paragraphs.map(function (p) { return '<p>' + esc(tr(p)) + '</p>'; }).join('');
+    $('#about-text').innerHTML = S.about.paragraphs.map(function (p) { return '<p>' + rich(tr(p)) + '</p>'; }).join('');
+    var hl = S.about.highlights || [];
+    $('#block-highlights').hidden = hl.length === 0;
+    $('#about-points').innerHTML = hl.map(function (h) { return '<li>' + rich(tr(h)) + '</li>'; }).join('');
 
     $('#about-stats').innerHTML = S.about.stats.map(function (s) {
       var shown = state.counted || reduced ? s.value : 0;
@@ -190,30 +193,49 @@
   }
 
   /* ---------- Resume ---------- */
+  /* ---------- Entri timeline (dipakai Resume, Pengalaman, dan Organisasi) ---------- */
+  function tags(list) {
+    return list && list.length
+      ? '<ul class="timeline__tags">' + list.map(function (t) { return '<li class="mini">' + esc(tr(t)) + '</li>'; }).join('') + '</ul>'
+      : '';
+  }
+  /* Teks dengan penanda **tebal**: di-escape dulu, baru penandanya diubah jadi <strong> */
+  function rich(s) {
+    return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  }
+  /* Isi entri: daftar poin (points) bila ada, kalau tidak paragraf biasa (text) */
+  function body(x) {
+    if (x.points && x.points.length) {
+      return '<ul class="points">' + x.points.map(function (p) { return '<li>' + rich(tr(p)) + '</li>'; }).join('') + '</ul>';
+    }
+    return x.text ? '<p class="timeline__text">' + rich(tr(x.text)) + '</p>' : '';
+  }
+  /* Rotasi: sub-bagian di dalam satu entri (dipakai magang dengan beberapa penempatan) */
+  function rotations(x, withPhotos, compact) {
+    if (!x.rotations || !x.rotations.length) return '';
+    return '<div class="rots"><p class="rots__head">' + esc(ui('experiences.rotations')) + ' \u00b7 ' + x.rotations.length + '</p>' +
+      '<ol class="rots__list">' + x.rotations.map(function (r) {
+        if (compact && r.brief) {
+          return '<li><div class="rots__main"><h5 class="rots__name">' + esc(tr(r.name)) + '</h5>' +
+            '<ul class="points"><li>' + rich(tr(r.brief)) + '</li></ul></div></li>';
+        }
+        var ph = withPhotos && r.photo
+          ? '<img class="rots__photo" src="' + esc(r.photo.src) + '" alt="' + esc(tr(r.photo.alt)) + '" width="' + r.photo.w + '" height="' + r.photo.h + '" loading="lazy" decoding="async">'
+          : '';
+        return '<li' + (ph ? ' class="has-photo"' : '') + '>' + ph + '<div class="rots__main"><h5 class="rots__name">' + esc(tr(r.name)) + '</h5>' +
+          '<ul class="points">' + (r.points || []).map(function (pt) { return '<li>' + rich(tr(pt)) + '</li>'; }).join('') + '</ul></div></li>';
+      }).join('') + '</ol></div>';
+  }
+  function timelineItems(list, withPhotos, compact) {
+    return list.map(function (x) {
+      return '<li><span class="timeline__period">' + esc(tr(x.period)) + '</span>' +
+             '<h4>' + esc(tr(x.title)) + '</h4><p class="timeline__org">' + esc(tr(x.org)) + '</p>' +
+             body(x) + rotations(x, withPhotos, compact) + tags(x.tags) + '</li>';
+    }).join('');
+  }
+
   function renderResume() {
-    function tags(list) {
-      return list && list.length
-        ? '<ul class="timeline__tags">' + list.map(function (t) { return '<li class="mini">' + esc(tr(t)) + '</li>'; }).join('') + '</ul>'
-        : '';
-    }
-    /* Teks dengan penanda **tebal**: di-escape dulu, baru penandanya diubah jadi <strong> */
-    function rich(s) {
-      return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-    }
-    /* Isi entri: daftar poin (points) bila ada, kalau tidak paragraf biasa (text) */
-    function body(x) {
-      if (x.points && x.points.length) {
-        return '<ul class="points">' + x.points.map(function (p) { return '<li>' + rich(tr(p)) + '</li>'; }).join('') + '</ul>';
-      }
-      return x.text ? '<p class="timeline__text">' + rich(tr(x.text)) + '</p>' : '';
-    }
-    function tl(list) {
-      return list.map(function (x) {
-        return '<li><span class="timeline__period">' + esc(tr(x.period)) + '</span>' +
-               '<h4>' + esc(tr(x.title)) + '</h4><p class="timeline__org">' + esc(tr(x.org)) + '</p>' +
-               body(x) + tags(x.tags) + '</li>';
-      }).join('');
-    }
+    var tl = function (list) { return timelineItems(list, false, true); };
     function head(t, text, id) {
       return '<h4 class="track__title"' + (id ? ' id="' + id + '"' : '') + '><span class="track__icon">' + icon(t.icon, 18) + '</span>' + esc(text) + '</h4>';
     }
@@ -260,6 +282,49 @@
         }).join('') + '</ul></section>';
     }
     $('#r-skills').innerHTML = skillsHtml;
+  }
+
+  /* ---------- Halaman Pengalaman ---------- */
+  /* Entri dikelompokkan per jenis (kind); urutan kelompok tetap supaya kerja formal tampil lebih dulu. */
+  var EXP_KINDS = ['work', 'research', 'teaching', 'coursework'];
+
+  function statList(list) {
+    return (list || []).map(function (s2) {
+      return '<li><span class="stats__value">' + esc(tr(s2.value)) + '</span>' +
+             '<span class="stats__label">' + esc(tr(s2.label)) + '</span></li>';
+    }).join('');
+  }
+
+  function renderExperiences() {
+    var groups = EXP_KINDS.map(function (k) {
+      return { kind: k, items: S.experience.filter(function (x) { return x.kind === k; }) };
+    }).filter(function (g) { return g.items.length; });
+
+    $('#x-stats').innerHTML = statList(S.experienceStats);
+    $('#x-stats').hidden = !(S.experienceStats || []).length;
+
+    $('#x-groups').innerHTML = groups.map(function (g) {
+      return '<section class="block" aria-labelledby="h-x-' + esc(g.kind) + '">' +
+        '<h3 class="block__title block__title--icon" id="h-x-' + esc(g.kind) + '">' +
+        icon(({ work: 'briefcase', research: 'flask', teaching: 'book', coursework: 'grid' })[g.kind], 20) +
+        '<span>' + esc(ui('experiences.' + g.kind)) + '</span>' +
+        '<span class="block__count">' + g.items.length + '</span></h3>' +
+        '<ol class="timeline timeline--rich">' + timelineItems(g.items, true) + '</ol></section>';
+    }).join('') +
+      '<p class="note note--estimate">' + esc(ui('experiences.estimate')) + '</p>';
+  }
+
+  /* ---------- Halaman Organisasi ---------- */
+  function renderOrganizations() {
+    var orgs = S.organizations || [], awards = S.awards || [];
+    $('#o-stats').innerHTML = statList(S.orgStats);
+    $('#o-stats').hidden = !(S.orgStats || []).length;
+    $('#block-org-list').hidden = orgs.length === 0;
+    $('#o-list').innerHTML = timelineItems(orgs);
+    $('#block-org-awards').hidden = awards.length === 0;
+    $('#o-awards').innerHTML = awards.map(function (a) {
+      return '<li><strong>' + esc(tr(a.title)) + '</strong><span>' + esc(tr(a.by)) + (a.year ? ' \u00b7 ' + esc(a.year) : '') + '</span></li>';
+    }).join('');
   }
 
   /* ---------- Chip filter (dipakai Portofolio & Blog) ---------- */
@@ -338,7 +403,13 @@
 
   /* Deskripsi panjang boleh dipecah jadi paragraf dengan baris kosong ("\n\n") di data.js */
   function descParagraphs(text) {
-    return String(text).split(/\n\s*\n/).map(function (t) { return '<p>' + esc(t.trim()) + '</p>'; }).join('');
+    return String(text).split(/\n\s*\n/).map(function (blk) {
+      var lines = blk.trim().split('\n');
+      if (lines.every(function (l) { return /^-\s/.test(l); })) {
+        return '<ul class="points">' + lines.map(function (l) { return '<li>' + rich(l.replace(/^-\s+/, '')) + '</li>'; }).join('') + '</ul>';
+      }
+      return '<p>' + rich(blk.trim()) + '</p>';
+    }).join('');
   }
 
   function openProject(id, trigger) {
@@ -391,10 +462,11 @@
   }
 
   /* ---------- Blog ---------- */
-  var BCATS = ['all', 'frontend', 'backend', 'career'];
-
   function renderBlogChips() {
-    renderChips($('#b-chips'), BCATS, 'blog', state.bl.cat, function (c) {
+    var cats = ['all'];
+    S.posts.forEach(function (p) { if (cats.indexOf(p.category) < 0) cats.push(p.category); });
+    if (cats.indexOf(state.bl.cat) < 0) state.bl.cat = 'all';
+    renderChips($('#b-chips'), cats, 'blog', state.bl.cat, function (c) {
       state.bl.cat = c; renderBlogChips(); renderBlogList();
     });
   }
@@ -421,6 +493,10 @@
     var empty = $('#b-empty');
     empty.textContent = ui('blog.empty');
     empty.hidden = list.length > 0;
+    // Tautan BlogSpot: tampil hanya kalau S.blogLink.url diisi di data.js
+    var ext = S.blogLink && S.blogLink.url;
+    $('#b-ext').hidden = !ext;
+    if (ext) $('#b-ext-link').href = S.blogLink.url;
   }
 
   function openPost(id, trigger) {
@@ -435,7 +511,7 @@
           '<div class="mbody__meta"><span class="tag">' + esc(ui('blog.' + p.category)) + '</span>' +
           '<time datetime="' + esc(p.date) + '">' + esc(fmtDate(p.date, { day: 'numeric', month: 'long', year: 'numeric' })) + '</time>' +
           '<span>' + p.minutes + ' ' + esc(ui('blog.minutes')) + '</span></div>' +
-          '<div class="prose">' + paras.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>' +
+          '<div class="prose">' + paras.map(function (t) { return '<p>' + rich(t) + '</p>'; }).join('') + '</div>' +
         '</div>' +
       '</div>', trigger);
   }
@@ -508,6 +584,9 @@
     a.href = 'mailto:' + p.email;
     $('#c-wa').href = 'https://wa.me/' + p.whatsapp + '?text=' + encodeURIComponent(ui('contact.waText'));
     $('#c-reply').textContent = tr(S.contact.replyTime);
+    $('#c-links').innerHTML = (p.social || []).map(function (s) {
+      return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + icon(s.icon, 18) + '<span>' + esc(s.label) + '</span></a></li>';
+    }).join('');
   }
 
   var toastTimer = null;
@@ -757,6 +836,8 @@
     renderSidebar();
     renderAbout();
     renderResume();
+    renderExperiences();
+    renderOrganizations();
     renderPortfolio();
     renderBlogChips();
     renderBlogList();

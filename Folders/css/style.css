@@ -226,9 +226,9 @@ a.contacts__value:hover { color: var(--accent); }
 
 .nav {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-  display: grid; grid-template-columns: repeat(5, 1fr);
+  display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
   min-height: var(--nav-h);
-  padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+  padding: 6px 2px calc(6px + env(safe-area-inset-bottom, 0px));
   background: color-mix(in srgb, var(--surface) 92%, transparent);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
   border-top: 1px solid var(--line);
@@ -236,9 +236,12 @@ a.contacts__value:hover { color: var(--accent); }
 .nav a {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
   border-radius: 12px; color: var(--muted);
-  font-size: .72rem; font-weight: 600;
+  font-size: .62rem; font-weight: 600; letter-spacing: -.012em;
+  min-width: 0; padding: 0 1px;
   transition: color .2s, background-color .2s;
 }
+.nav a > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 420px) { .nav a { font-size: .56rem; letter-spacing: -.02em; } }
 .nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
 .nav a:hover { color: var(--text); }
 .nav a[aria-current="page"]:hover { color: var(--accent); }
@@ -527,6 +530,35 @@ button.chip[aria-pressed="true"] { background: var(--accent); border-color: var(
 .mailbox a { font-weight: 600; overflow-wrap: anywhere; flex: 1 1 140px; }
 .mailbox a:hover { color: var(--accent); }
 .note { display: flex; align-items: center; gap: 8px; margin-top: 16px; color: var(--muted); font-size: .88rem; }
+.note--estimate {
+  margin-top: 26px; padding: 12px 14px;
+  background: var(--surface-2); border: 1px dashed var(--line); border-radius: var(--r-sm);
+  font-size: .84rem; line-height: 1.5;
+}
+
+/* Statistik ringkas: dipakai di halaman Pengalaman dan Organisasi */
+.stats--compact { margin-top: 20px; }
+.stats--compact .stats__value { font-size: 1.5rem; }
+.stats--compact .stats__label { font-size: .8rem; }
+.stats--compact li { padding: 14px 14px; }
+
+/* Jumlah entri di samping judul blok */
+.block__count {
+  margin-left: auto; padding: 2px 10px;
+  background: var(--accent-soft); color: var(--accent);
+  border-radius: 999px; font-size: .8rem; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.timeline--rich { gap: 30px; }
+
+/* Rotasi: penempatan di dalam satu entri magang */
+.rots { margin-top: 14px; padding-left: 14px; border-left: 2px solid var(--accent-line); }
+.rots__head {
+  color: var(--accent); font-size: .78rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .06em;
+}
+.rots__list { display: grid; gap: 14px; margin-top: 10px; }
+.rots__name { font-size: .95rem; font-weight: 700; line-height: 1.35; }
+.rots .points { margin-top: 6px; }
 
 form#contact-form { display: grid; gap: 16px; }
 .field { display: grid; gap: 6px; min-width: 0; }
@@ -715,12 +747,13 @@ form#contact-form { display: grid; gap: 16px; }
     background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none;
   }
   .nav a {
-    position: relative; flex-direction: row; padding: 14px 14px 16px;
-    border-radius: 0; background: none !important; font-size: .94rem;
+    position: relative; flex-direction: row; padding: 14px 10px 16px;
+    border-radius: 0; background: none !important; font-size: .88rem; letter-spacing: 0;
   }
+  .nav a > span { overflow: visible; }
   .nav a .i { display: none; }
   .nav a::after {
-    content: ""; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 3px;
+    content: ""; position: absolute; left: 10px; right: 10px; bottom: -1px; height: 3px;
     border-radius: 3px 3px 0 0; background: var(--accent);
     transform: scaleX(0); transition: transform .3s var(--ease);
   }
@@ -795,3 +828,40 @@ form#contact-form { display: grid; gap: 16px; }
   #block-recog { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24pt; }
   .block { margin-top: 12pt; }
 }
+
+/* Sorotan di halaman About */
+.points--wide { max-width: none; gap: 10px; }
+.points--wide li { font-size: .98rem; }
+
+/* Foto per rotasi (halaman Pengalaman) */
+.rots__list > li.has-photo { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.rots__photo {
+  width: 100%; max-width: 220px; height: auto; aspect-ratio: 16 / 10; object-fit: cover;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2);
+}
+@media (min-width: 720px) {
+  .rots__list > li.has-photo { grid-template-columns: 180px minmax(0, 1fr); gap: 18px; align-items: start; }
+  .rots__photo { max-width: none; }
+}
+.rots__main { min-width: 0; }
+
+/* Tautan platform lain dan BlogSpot */
+.contact__sub { margin-top: 22px; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.contact__links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.contact__links a {
+  display: inline-flex; align-items: center; gap: 8px; padding: .5rem .9rem;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2);
+  font-size: .9rem; font-weight: 600;
+}
+.contact__links a:hover { border-color: var(--accent); color: var(--accent); }
+.contact__links .i { color: var(--accent); }
+.note--ext { flex-wrap: wrap; margin-top: 24px; }
+@media print { .rots__photo, .contact__links, .note--ext { display: none; } }
+
+/* statList() memakai <span>, jadi dibuat blok agar angka dan label tidak menempel */
+.stats--compact .stats__value, .stats--compact .stats__label { display: block; }
+
+/* Label pendek hanya di layar sempit, supaya "Organizations" tidak terpotong */
+.nav__short { display: none; }
+@media (max-width: 420px) { .nav__full { display: none; } .nav__short { display: inline; } }
+@media (min-width: 1024px) { .nav__short { display: none !important; } .nav__full { display: inline !important; } }

@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bimo Hadi Permana — Biologi Wet Lab, Bioinformatika, dan AI/ML</title>
-  <meta name="description" content="Portofolio Bimo Hadi Permana: pengalaman wet lab (sel punca, QC mikrobiologi, biologi molekuler) dan programming (AI/ML citra medis, bioinformatika, analisis data).">
+  <title>Bimo Hadi Permana — Biologi Molekuler, Sel Punca, dan QC Laboratorium</title>
+  <meta name="description" content="Portofolio Bimo Hadi Permana: pengalaman wet lab (sel punca, QC mikrobiologi, biologi molekuler, bioproses), organisasi, dan analisis data biologi.">
   <meta name="theme-color" content="#0D0F15">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Bimo Hadi Permana — Biologi Wet Lab, Bioinformatika, dan AI/ML">
-  <meta property="og:description" content="Pengalaman wet lab biologi dan programming dalam satu portofolio.">
+  <meta property="og:title" content="Bimo Hadi Permana — Biologi Molekuler, Sel Punca, dan QC Laboratorium">
+  <meta property="og:description" content="Pengalaman wet lab, organisasi, dan analisis data biologi dalam satu portofolio.">
   <link rel="icon" href="Folders/assets/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="Folders/assets/apple-touch-icon.png">
 
@@ -112,11 +112,13 @@
   <div class="main">
     <header class="topbar">
       <nav class="nav" id="nav" data-i18n-aria="nav.label">
-        <a href="#about"     data-nav="about"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-user"/></svg><span data-i18n="nav.about">Tentang</span></a>
-        <a href="#resume"    data-nav="resume"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-file"/></svg><span data-i18n="nav.resume">Resume</span></a>
-        <a href="#portfolio" data-nav="portfolio"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-grid"/></svg><span data-i18n="nav.portfolio">Portofolio</span></a>
-        <a href="#blog"      data-nav="blog"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-pen"/></svg><span data-i18n="nav.blog">Blog</span></a>
-        <a href="#contact"   data-nav="contact"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="nav.contact">Kontak</span></a>
+        <a href="#about"         data-nav="about"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-user"/></svg><span data-i18n="nav.about">Tentang</span></a>
+        <a href="#portfolio"     data-nav="portfolio"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-grid"/></svg><span data-i18n="nav.portfolio">Portofolio</span></a>
+        <a href="#experiences"   data-nav="experiences"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-briefcase"/></svg><span data-i18n="nav.experiences">Pengalaman</span></a>
+        <a href="#organizations" data-nav="organizations"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-users"/></svg><span class="nav__full" data-i18n="nav.organizations">Organisasi</span><span class="nav__short" data-i18n="nav.organizationsShort">Organisasi</span></a>
+        <a href="#resume"        data-nav="resume"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-file"/></svg><span data-i18n="nav.resume">Resume</span></a>
+        <a href="#blog"          data-nav="blog"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-pen"/></svg><span data-i18n="nav.blog">Blog</span></a>
+        <a href="#contact"       data-nav="contact"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="nav.contact">Kontak</span></a>
       </nav>
 
       <div class="tools">
@@ -147,6 +149,11 @@
         <h2 class="page__title" id="h-about" tabindex="-1" data-i18n="about.title">Tentang saya</h2>
         <div class="prose" id="about-text"></div>
         <ul class="stats" id="about-stats"></ul>
+
+        <section class="block" id="block-highlights" aria-labelledby="h-highlights">
+          <h3 class="block__title" id="h-highlights" data-i18n="about.highlights">Sorotan</h3>
+          <ul class="points points--wide" id="about-points"></ul>
+        </section>
 
         <section class="block" aria-labelledby="h-services">
           <h3 class="block__title" id="h-services" data-i18n="about.services">Dua sisi pekerjaan saya</h3>
@@ -222,6 +229,31 @@
         <p class="empty" id="p-empty" hidden></p>
       </article>
 
+      <!-- ===== EXPERIENCES ===== -->
+      <article class="page" id="page-experiences" data-page="experiences" aria-labelledby="h-experiences" hidden>
+        <h2 class="page__title" id="h-experiences" tabindex="-1" data-i18n="experiences.title">Pengalaman</h2>
+        <p class="prose lead" data-i18n="experiences.intro"></p>
+        <ul class="stats stats--compact" id="x-stats"></ul>
+        <div id="x-groups"></div>
+      </article>
+
+      <!-- ===== ORGANIZATIONS ===== -->
+      <article class="page" id="page-organizations" data-page="organizations" aria-labelledby="h-organizations" hidden>
+        <h2 class="page__title" id="h-organizations" tabindex="-1" data-i18n="organizations.title">Organisasi</h2>
+        <p class="prose lead" data-i18n="organizations.intro"></p>
+        <ul class="stats stats--compact" id="o-stats"></ul>
+
+        <section class="block" id="block-org-list" aria-labelledby="h-org-list">
+          <h3 class="block__title block__title--icon" id="h-org-list"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-users"/></svg><span data-i18n="organizations.roles">Peran dan kontribusi</span></h3>
+          <ol class="timeline" id="o-list"></ol>
+        </section>
+
+        <section class="block" id="block-org-awards" aria-labelledby="h-org-awards">
+          <h3 class="block__title block__title--icon" id="h-org-awards"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-trophy"/></svg><span data-i18n="organizations.awards">Kompetisi dan penghargaan</span></h3>
+          <ul class="entries" id="o-awards"></ul>
+        </section>
+      </article>
+
       <!-- ===== BLOG ===== -->
       <article class="page" id="page-blog" data-page="blog" aria-labelledby="h-blog" hidden>
         <h2 class="page__title" id="h-blog" tabindex="-1" data-i18n="blog.title">Blog</h2>
@@ -235,6 +267,10 @@
         </div>
         <ul class="posts" id="b-list"></ul>
         <p class="empty" id="b-empty" hidden></p>
+        <p class="note note--ext" id="b-ext" hidden>
+          <span data-i18n="blog.ext">Tulisan lain ada di BlogSpot.</span>
+          <a class="btn btn--ghost btn--small" id="b-ext-link" href="#" target="_blank" rel="noopener"><span data-i18n="blog.extBtn">Buka BlogSpot</span></a>
+        </p>
       </article>
 
       <!-- ===== CONTACT ===== -->
@@ -258,6 +294,8 @@
               <span data-i18n="contact.whatsapp">Chat WhatsApp</span>
             </a>
             <p class="note"><svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-clock"/></svg><span id="c-reply"></span></p>
+            <h4 class="contact__sub" data-i18n="contact.elsewhere">Platform lain</h4>
+            <ul class="contact__links" id="c-links"></ul>
           </section>
 
           <section class="contact__form" aria-labelledby="h-form">

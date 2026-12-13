@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="Dihybrid Punnett square with 9:3:3:1 phenotype ratio">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#262a63"/><stop offset="1" stop-color="#0d1020"/></linearGradient>
+<radialGradient id="gl" cx="0.3" cy="0.1" r=".75"><stop offset="0" stop-color="#9a8cff" stop-opacity=".42"/><stop offset="1" stop-color="#9a8cff" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#fff" fill-opacity=".07"/></pattern></defs>
+<rect width="1600" height="1000" fill="url(#bg)"/><rect width="1600" height="1000" fill="url(#gl)"/><rect width="1600" height="1000" fill="url(#dots)"/>
+<rect x="150" y="130" width="1300" height="740" rx="40" fill="#10131c" stroke="#2a3144" stroke-width="2"/>
+<text x="325.0" y="238" text-anchor="middle" font-family="sans-serif" font-size="34" font-weight="700" fill="#aab2cf">AB</text>
+<text x="234" y="337.0" text-anchor="end" font-family="sans-serif" font-size="34" font-weight="700" fill="#aab2cf">AB</text>
+<text x="455.0" y="238" text-anchor="middle" font-family="sans-serif" font-size="34" font-weight="700" fill="#aab2cf">Ab</text>
+<text x="234" y="467.0" text-anchor="end" font-family="sans-serif" font-size="34" font-weight="700" fill="#aab2cf">Ab</text>
+<text x="585.0" y="238" text-anchor="middle" font-family="sans-serif" font-size="34" font-weight="700" fill="#aab2cf">aB</text>
+<text x="234" y="597.0" text-anchor="end" font-family="sans-serif" font-size="34" font-weight="700" fill="#aab2cf">aB</text>
+<text x="715.0" y="238" text-anchor="middle" font-family="sans-serif" font-size="34" font-weight="700" fill="#aab2cf">ab</text>
+<text x="234" y="727.0" text-anchor="end" font-family="sans-serif" font-size="34" font-weight="700" fill="#aab2cf">ab</text>
+<rect x="264" y="264" width="122" height="122" rx="14" fill="#9a8cff" fill-opacity=".85"/>
+<rect x="394" y="264" width="122" height="122" rx="14" fill="#9a8cff" fill-opacity=".85"/>
+<rect x="524" y="264" width="122" height="122" rx="14" fill="#9a8cff" fill-opacity=".85"/>
+<rect x="654" y="264" width="122" height="122" rx="14" fill="#9a8cff" fill-opacity=".85"/>
+<rect x="264" y="394" width="122" height="122" rx="14" fill="#9a8cff" fill-opacity=".85"/>
+<rect x="394" y="394" width="122" height="122" rx="14" fill="#3ddc97" fill-opacity=".85"/>
+<rect x="524" y="394" width="122" height="122" rx="14" fill="#9a8cff" fill-opacity=".85"/>
+<rect x="654" y="394" width="122" height="122" rx="14" fill="#3ddc97" fill-opacity=".85"/>
+<rect x="264" y="524" width="122" height="122" rx="14" fill="#9a8cff" fill-opacity=".85"/>
+<rect x="394" y="524" width="122" height="122" rx="14" fill="#9a8cff" fill-opacity=".85"/>
+<rect x="524" y="524" width="122" height="122" rx="14" fill="#ffc53d" fill-opacity=".85"/>
+<rect x="654" y="524" width="122" height="122" rx="14" fill="#ffc53d" fill-opacity=".85"/>
+<rect x="264" y="654" width="122" height="122" rx="14" fill="#9a8cff" fill-opacity=".85"/>
+<rect x="394" y="654" width="122" height="122" rx="14" fill="#3ddc97" fill-opacity=".85"/>
+<rect x="524" y="654" width="122" height="122" rx="14" fill="#ffc53d" fill-opacity=".85"/>
+<rect x="654" y="654" width="122" height="122" rx="14" fill="#ff6b6b" fill-opacity=".85"/>
+<text x="980" y="400" font-family="sans-serif" font-size="124" font-weight="800" fill="#ffffff" letter-spacing="-4">9:3:3:1</text>
+<rect x="980" y="470" width="90" height="90" rx="16" fill="#9a8cff" fill-opacity=".85"/><text x="1025" y="535" text-anchor="middle" font-family="sans-serif" font-size="44" font-weight="800" fill="#10131c">9</text>
+<rect x="1090" y="470" width="90" height="90" rx="16" fill="#3ddc97" fill-opacity=".85"/><text x="1135" y="535" text-anchor="middle" font-family="sans-serif" font-size="44" font-weight="800" fill="#10131c">3</text>
+<rect x="1200" y="470" width="90" height="90" rx="16" fill="#ffc53d" fill-opacity=".85"/><text x="1245" y="535" text-anchor="middle" font-family="sans-serif" font-size="44" font-weight="800" fill="#10131c">3</text>
+<rect x="1310" y="470" width="90" height="90" rx="16" fill="#ff6b6b" fill-opacity=".85"/><text x="1355" y="535" text-anchor="middle" font-family="sans-serif" font-size="44" font-weight="800" fill="#10131c">1</text>
+</svg>

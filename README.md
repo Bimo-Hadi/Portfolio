@@ -1,26 +1,29 @@
 # Bimo Hadi Permana — Portfolio
 
-A bilingual (Indonesian / English) personal portfolio split into two tracks:
-**Programming** and **Wet Lab Biology**.
+A bilingual (Indonesian / English) personal portfolio. The main track is **Wet Lab Biology**;
+**Programming** is a second, supporting track.
 
 It is plain HTML + CSS + JavaScript, with no build step and no npm.
-The layout (profile sidebar + tabbed pages) is inspired by
-[vCard](https://github.com/codewithsadee/vcard-personal-portfolio); all code,
-design, and assets were rewritten from scratch.
+The layout is a profile sidebar with tabbed pages; all code, design, and assets
+were written from scratch.
 
-## Two tracks
+## Pages
 
-Every experience, skill, tool list, and project belongs to one track. The tracks are
-defined once, in `tracks` inside `Folders/js/data.js`, and the pages follow them:
+The navigation has seven pages: **About, Portfolio, Experiences, Organizations, Resume, Blog, Contact**.
 
-| Page          | What it shows                                                                                   |
-| ------------- | ----------------------------------------------------------------------------------------------- |
-| **About**     | One card per track, then the tools and techniques grouped by track                              |
-| **Resume**    | Experience in two timelines (Programming Experiences / Wet Lab Biology Experiences), organizations and outreach, education, awards, certifications, and skills per track plus languages |
-| **Portfolio** | A track switch (with project counts), categories taken from the chosen track, and search        |
+| Page              | What it shows                                                                                   |
+| ----------------- | ----------------------------------------------------------------------------------------------- |
+| **About**         | A short introduction, four headline numbers, a "Highlights" list with bold figures, one card per track, and the tools grouped by track |
+| **Portfolio**     | A track switch (Wet Lab first, with project counts), categories from the chosen track, and search |
+| **Experiences**   | Formal and academic experience in four groups: internship and professional work, research, teaching assistant, and coursework or academic projects. Rotations of an internship show with a photo |
+| **Organizations** | Organizations and committees as a timeline, with headline numbers and the awards list           |
+| **Resume**        | A print-friendly summary: experience by track (rotations in one line each), organizations, education, awards, certifications, skills, and languages |
+| **Blog**          | Short articles in two categories (Molecular Biology, Computational Biology), with a slot for a BlogSpot link |
+| **Contact**       | Email, WhatsApp, social links, and a message form                                               |
 
-A track can be linked directly: `index.html#portfolio/programming` and
-`index.html#portfolio/wetlab`.
+Experience, skills, tools, and projects each belong to a track (`wetlab` or `programming`), defined once in
+`tracks` inside `Folders/js/data.js`. A track can be linked directly: `index.html#portfolio/wetlab`
+and `index.html#portfolio/programming`.
 
 ## How to run
 
@@ -47,15 +50,17 @@ title: { id: "Judul Indonesia", en: "English title" }
 | Name, email, social links       | `data.js` → `profile`                                         |
 | Profile photo                   | replace `Folders/assets/img/avatar.png`                       |
 | The two tracks and their labels | `data.js` → `tracks`                                          |
-| About text and statistics       | `data.js` → `about`                                           |
-| Experience                      | `data.js` → `experience` (each entry has `track`)             |
+| About text, numbers, highlights | `data.js` → `about` (`paragraphs`, `stats`, `highlights`)     |
+| Experience                      | `data.js` → `experience` (each entry has `track` and `kind`)  |
+| Numbers above the Experiences and Organizations pages | `data.js` → `experienceStats` and `orgStats` |
 | Education                       | `data.js` → `education`                                       |
 | Organizations and outreach      | `data.js` → `organizations` (same shape as `experience`, without `track`) |
 | Awards and certifications       | `data.js` → `awards` and `certifications`                     |
 | Languages                       | `data.js` → `languages` (`name` and `level`)                  |
 | Skills (chips) and tools        | `data.js` → `skills` and `stack` (both keyed by track id)     |
 | Projects                        | `data.js` → `projects` (each project has `track`)             |
-| Blog posts                      | `data.js` → `posts`                                           |
+| Blog posts                      | `data.js` → `posts` (`category`: `molbio` or `compbio`)       |
+| BlogSpot link                   | `data.js` → `blogLink.url` (empty = the button is hidden)     |
 | Button and label text           | `Folders/js/i18n.js`                                          |
 | Base and accent colors          | top of `Folders/css/style.css`                                |
 
@@ -97,8 +102,13 @@ track. A new category needs a label in both languages in `Folders/js/i18n.js`, u
 `portfolio.<category>` (for example `portfolio.ai`). The categories in use are `ai`, `data`,
 `bioinfo`, and `web` for Programming, and `qc`, `cell`, `molecular`, and `bioprocess` for Wet Lab.
 
-**Experience.** Add an entry to `experience` with `track`, `period`, `title`, `org`, `points`, and
-optional `tags`. It appears in the matching timeline on the Resume page.
+**Experience.** Add an entry to `experience` with `track`, `kind`, `period`, `title`, `org`, `points`, and
+optional `tags`. `kind` is one of `work`, `research`, `teaching`, or `coursework`; it decides the group on
+the Experiences page. The entry also appears in the matching timeline on the Resume page.
+
+An internship with several placements can add `rotations: [{ name, brief, photo, points }]`. The
+Experiences page shows every rotation in full with its `photo` (`{ src, w, h, alt }`); the Resume shows
+only the one-line `brief`. Figures that are estimates from routine frequencies are marked with "≈".
 
 `points` is a list of bullet points, each written as `{ id: "...", en: "..." }`. Wrap the numbers and
 results you want to stand out in double asterisks and they are shown in bold, for example
@@ -178,7 +188,20 @@ Portfolio/
 
 ## Notes
 
-- The four blog posts are sample articles. Replace them with your own writing before publishing.
+- The five blog posts are short write-ups built from the facts in `data.js`. Read them and adjust the
+  wording to your own voice before publishing.
 - `testimonials` is empty, and the testimonials block on the About page is hidden while it is.
   Add real quotes there if you have permission to publish them.
 - For free hosting, upload the repository to GitHub Pages, Netlify, or Cloudflare Pages.
+
+## Credits and references
+
+The layout of this site — the profile sidebar with tabbed pages — follows the
+pattern popularised by the **vCard** personal portfolio template. The markup,
+styles, and scripts here were written from scratch; nothing was copied from it.
+
+Fonts are loaded from Google Fonts. Icons are a hand-built SVG sprite in
+`index.html`. Photographs and figures are the author's own.
+
+These credits are kept here rather than in the site footer, so the site itself
+stays focused on the work.
