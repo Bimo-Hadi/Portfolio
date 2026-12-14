@@ -54,8 +54,8 @@ window.SITE = {
         en: "**16+ organizations and committees**, including **2 Best Member awards** (KSM-PROTEUS 2024, OMPT-CANOPY 2023)." },
       { id: "**9 penghargaan dan capaian lomba**, termasuk **juara 1** esai berpikir kritis OIM MIPA 2025 dan **juara 2** OIM MIPA 2024.",
         en: "**9 awards and competition results**, including **1st place** in the OIM MIPA 2025 critical thinking essay and **2nd place** at OIM MIPA 2024." },
-      { id: "Pendukung: analisis RNA-seq (R/Bioconductor), filogenetika, dan Nextflow dalam **6 proyek** komputasi.",
-        en: "Supporting skills: RNA-seq analysis (R/Bioconductor), phylogenetics, and Nextflow across **6 computational projects**." }
+      { id: "Pendukung: analisis RNA-seq (R/Bioconductor), filogenetika, dan Nextflow dalam **9 proyek** komputasi.",
+        en: "Supporting skills: RNA-seq analysis (R/Bioconductor), phylogenetics, and Nextflow across **9 computational projects**." }
     ],
     stats: [
       { value: 2,   suffix: "+", label: { id: "Tahun pengalaman laboratorium", en: "Years of lab experience" } },
@@ -639,11 +639,98 @@ window.SITE = {
       links: { repos: [
         { label: "Bimomus/seqBLAST-Exclude", url: "https://github.com/Bimomus/seqBLAST-Exclude" },
         { label: "Bimomus/Compare.Genome_Mitochondria-Chloroplast", url: "https://github.com/Bimomus/Compare.Genome_Mitochondria-Chloroplast" },
-        { label: "Bimomus/Dengue_DF-DHF-ND", url: "https://github.com/Bimomus/Dengue_DF-DHF-ND" },
         { label: "Bimomus/Primer-BRCA1-Human", url: "https://github.com/Bimomus/Primer-BRCA1-Human" },
         { label: "Bimomus/Kitasatospora-setae-KM-6054-antiSMASH8", url: "https://github.com/Bimomus/Kitasatospora-setae-KM-6054-antiSMASH8" },
-        { label: "Bimomus/phylogeny_some-microorganisms", url: "https://github.com/Bimomus/phylogeny_some-microorganisms" }
       ] } },
+
+    { id: "seqblast-identification", track: "programming", category: "bioinfo", year: 2025, cover: "Folders/assets/img/covers/cover-blast.png",
+      coverAlt: { id: "Grafik batang identitas enam hit teratas BLASTN 16S rRNA, dari 98,85 persen untuk Actinomadura vinacea sampai 98,17 persen (sumbu mulai dari 97,8)", en: "Bar chart of percent identity for the six top BLASTN 16S rRNA hits, from 98.85 percent for Actinomadura vinacea to 98.17 percent (axis starts at 97.8)" },
+      title: { id: "Identifikasi Sekuens 16S dengan BLAST dan Filter Pencarian", en: "Identifying a 16S Sequence with BLAST and Search Filters" },
+      summary: { id: "Satu sekuens 16S rRNA tak dikenal dicari dengan tiga pengaturan BLAST, lalu hasilnya dibandingkan.",
+                 en: "One unknown 16S rRNA sequence searched with three BLAST settings and the results compared." },
+      description: { id: "**Konteks.** Tugas BLAST: satu sekuens 16S rRNA **1.474 bp** tak dikenal.\n\n**Tujuan.** Mengidentifikasinya dan melihat apakah filter pencarian mengubah hasil.\n\n**Masalah.** Nama organisme bisa berbeda menurut filter.\n\n**Solusi.** Dengan type material: **Actinomadura vinacea**, identitas **98,85%**. Tanpa filter: **Actinomadura sp. HAT23**, identitas **100%**.\n\n**Metode.** BLASTN pada database 16S rRNA, tiga pengaturan (type material, type material + exclude, tanpa filter).\n\n**Keputusan.** Dilaporkan sebagai **genus Actinomadura**, bukan spesies pasti: selisih **≈1%** dari galur tipe dan hit 100% hanya galur tanpa nama spesies.",
+                      en: "**Context.** BLAST assignment: one unknown **1,474 bp** 16S rRNA sequence.\n\n**Goal.** To identify it and see whether search filters change the result.\n\n**Problem.** The organism name can differ with the filter.\n\n**Solution.** With type material: **Actinomadura vinacea**, **98.85%** identity. With no filter: **Actinomadura sp. HAT23**, **100%** identity.\n\n**Method.** BLASTN against the 16S rRNA database, three settings (type material, type material + exclude, no filter).\n\n**Decision.** Reported as **genus Actinomadura**, not a definite species: **≈1%** from the type strain, and the 100% hit is a strain without a species name." },
+      highlights: [
+        { value: { id: "1.474 bp", en: "1,474 bp" }, label: { id: "Panjang sekuens query", en: "Query sequence length" } },
+        { value: { id: "98,85%", en: "98.85%" }, label: { id: "Identitas (type material)", en: "Identity (type material)" } },
+        { value: { id: "100%", en: "100%" }, label: { id: "Identitas (tanpa filter)", en: "Identity (no filter)" } }
+      ],
+      tech: ["NCBI BLAST", "BLASTN", "16S rRNA"],
+      gallery: [
+        { src: "Folders/assets/img/figures/blast-16s-type-material-hits.png", w: 1500, h: 681, wide: true,
+          alt: { id: "Hasil BLASTN pada pencarian type material: Actinomadura vinacea di urutan teratas dengan identitas 98,85 persen", en: "BLASTN type-material results with Actinomadura vinacea at the top at 98.85 percent identity" },
+          caption: { id: "Hasil BLASTN (type material): hit teratas 98,85%", en: "BLASTN results (type material): top hit at 98.85%" } }
+      ],
+      links: { repo: "https://github.com/Bimomus/seqBLAST-Exclude" } },
+
+    { id: "mauve-organelle-genomes", track: "programming", category: "bioinfo", year: 2025, cover: "Folders/assets/img/covers/cover-mauve.png",
+      coverAlt: { id: "Alignment MAUVE genom mitokondria tiga tumbuhan dengan garis penghubung yang bersilangan", en: "MAUVE alignment of the mitochondrial genomes of three plants with crossing connecting lines" },
+      title: { id: "Perbandingan Genom Mitokondria dan Kloroplas Tiga Tumbuhan dengan MAUVE", en: "Comparing Mitochondrial and Chloroplast Genomes of Three Plants with MAUVE" },
+      summary: { id: "Mitokondria padi, gandum, dan jagung tersusun ulang, sedangkan kloroplasnya hampir sama urutannya.",
+                 en: "Mitochondrial genomes of rice, wheat, and maize are rearranged, while their chloroplasts keep nearly the same order." },
+      description: { id: "**Konteks.** Genom organel tiga tumbuhan: padi, gandum, jagung.\n\n**Tujuan.** Membandingkan susunan gen mitokondria dan kloroplas.\n\n**Masalah.** Susunan gen organel sulit dibandingkan dengan mata.\n\n**Solusi.** Mitokondria: banyak **miss-arrangement** (posisi *atp1* terpaut **≈448 kb**). Kloroplas: **similar-arrangement** (posisi *rbcL* terpaut **≈2,8 kb**).\n\n**Metode.** Alignment multi-genom dengan MAUVE, lalu membandingkan posisi gen contoh (nad9, atp1, psaA, rbcL).\n\n**Keputusan.** Mitokondria dianggap plastis, kloroplas konservatif (gen fotosintesis, inverted repeat, tRNA).",
+                      en: "**Context.** Organelle genomes of three plants: rice, wheat, maize.\n\n**Goal.** To compare gene order in mitochondria and chloroplasts.\n\n**Problem.** Organelle gene order is hard to compare by eye.\n\n**Solution.** Mitochondria: many miss-arrangements (atp1 positions differ by ≈448 kb). Chloroplasts: similar-arrangement (rbcL positions differ by ≈2.8 kb).\n\n**Method.** Multiple genome alignment with MAUVE, then comparing example gene positions (nad9, atp1, psaA, rbcL).\n\n**Decision.** Mitochondria are treated as **plastic**, chloroplasts as **conserved** (photosynthesis genes, inverted repeats, tRNAs)." },
+      highlights: [
+        { value: { id: "3", en: "3" }, label: { id: "Spesies tumbuhan", en: "Plant species" } },
+        { value: { id: "≈448 kb", en: "≈448 kb" }, label: { id: "Sebaran atp1 (mitokondria)", en: "atp1 spread (mitochondria)" } },
+        { value: { id: "≈2,8 kb", en: "≈2.8 kb" }, label: { id: "Sebaran rbcL (kloroplas)", en: "rbcL spread (chloroplast)" } }
+      ],
+      tech: ["MAUVE", "Genomik komparatif"],
+      gallery: [
+        { src: "Folders/assets/img/figures/mauve-mitochondria.png", w: 1400, h: 739, wide: true,
+          alt: { id: "Alignment MAUVE genom mitokondria tiga tumbuhan dengan banyak garis penghubung yang bersilangan", en: "MAUVE alignment of the mitochondrial genomes of three plants with many crossing connecting lines" },
+          caption: { id: "Mitokondria: blok gen tersusun ulang antar spesies", en: "Mitochondria: gene blocks rearranged between species" } },
+        { src: "Folders/assets/img/figures/mauve-chloroplast.png", w: 1400, h: 737, wide: true,
+          alt: { id: "Alignment MAUVE genom kloroplas tiga tumbuhan dengan blok yang berurutan sejajar", en: "MAUVE alignment of the chloroplast genomes of three plants with blocks in the same order" },
+          caption: { id: "Kloroplas: blok gen sejajar antar spesies", en: "Chloroplasts: gene blocks aligned between species" } }
+      ],
+      links: { repo: "https://github.com/Bimomus/Compare.Genome_Mitochondria-Chloroplast" } },
+
+    { id: "primer-design-pcr", track: "programming", category: "bioinfo", year: 2025, cover: "Folders/assets/img/covers/cover-primer.png",
+      coverAlt: { id: "Hasil Primer3Plus dengan struktur sekunder hairpin primer", en: "Primer3Plus output with primer hairpin secondary structures" },
+      title: { id: "Desain Primer PCR dengan NCBI, Primer3Plus, dan FastPCR", en: "PCR Primer Design with NCBI, Primer3Plus, and FastPCR" },
+      summary: { id: "Empat pasang primer untuk empat sekuens target, dengan pengecekan Tm di dua alat.",
+                 en: "Four primer pairs for four target sequences, with Tm cross-checked in two tools." },
+      description: { id: "**Konteks.** Tugas desain primer PCR untuk **4 sekuens target**.\n\n**Tujuan.** Merancang 4 pasang primer yang spesifik dan Tm-nya cocok.\n\n**Masalah.** Primer harus spesifik dan stabil secara struktur.\n\n**Solusi.** Primer **20 nt**, Tm **59,3–60,3 °C**, GC **50–55%**. Contoh ETR2 tomat: Tm **59,8** dan **59,9 °C**; Tm hairpin hanya **39,9** dan **45,1 °C**.\n\n**Metode.** NCBI Primer-BLAST dan Primer3Plus untuk desain, UGENE sebagai pembanding, FastPCR untuk memeriksa Tm.\n\n**Keputusan.** Pasangan dipilih karena selisih Tm antara alat **kurang dari 1 °C** dan Tm hairpin jauh di bawah Tm annealing.",
+                      en: "**Context.** PCR primer design assignment for **4 target sequences**.\n\n**Goal.** To design 4 specific primer pairs with matching Tm.\n\n**Problem.** Primers must be specific and structurally stable.\n\n**Solution.** Primers **20 nt**, Tm **59.3–60.3 °C**, GC **50–55%**. Tomato ETR2 example: Tm **59.8** and **59.9 °C**; hairpin Tm only **39.9** and **45.1 °C**.\n\n**Method.** NCBI Primer-BLAST and Primer3Plus for design, UGENE as a comparison, FastPCR to check Tm.\n\n**Decision.** Pairs were chosen because Tm differed by **less than 1 °C** between tools and hairpin Tm is far below the annealing Tm." },
+      highlights: [
+        { value: { id: "4", en: "4" }, label: { id: "Pasang primer", en: "Primer pairs" } },
+        { value: { id: "59,3–60,3 °C", en: "59.3–60.3 °C" }, label: { id: "Rentang Tm terpilih", en: "Tm range of chosen primers" } },
+        { value: { id: "50–55%", en: "50–55%" }, label: { id: "GC primer terpilih", en: "GC of chosen primers" } }
+      ],
+      tech: ["Primer-BLAST", "Primer3Plus", "UGENE", "FastPCR"],
+      gallery: [
+        { src: "Folders/assets/img/figures/primer-blast-etr2.png", w: 1500, h: 706, wide: true,
+          alt: { id: "Tampilan grafis Primer-BLAST untuk gen reseptor etilen ETR2 tomat", en: "Primer-BLAST graphical view for the tomato ethylene receptor ETR2" },
+          caption: { id: "Primer-BLAST: posisi pasangan primer pada ETR2 tomat", en: "Primer-BLAST: primer pair positions on tomato ETR2" } },
+        { src: "Folders/assets/img/figures/primer3plus-hairpin.png", w: 1344, h: 828, wide: false,
+          alt: { id: "Hasil Primer3Plus dengan struktur sekunder hairpin dan self-complementarity untuk primer kiri dan kanan", en: "Primer3Plus output showing hairpin and self-complementarity secondary structures for the left and right primers" },
+          caption: { id: "Primer3Plus: struktur sekunder (hairpin) tiap primer", en: "Primer3Plus: secondary structure (hairpin) of each primer" } }
+      ],
+      links: { repo: "https://github.com/Bimomus/Primer-BRCA1-Human" } },
+
+    { id: "antismash-kitasatospora", track: "programming", category: "bioinfo", year: 2025, cover: "Folders/assets/img/covers/cover-antismash.png",
+      coverAlt: { id: "Ringkasan antiSMASH 8.0 dengan daftar region genom Kitasatospora setae", en: "antiSMASH 8.0 overview with the genome region list of Kitasatospora setae" },
+      title: { id: "Penambangan Genom Metabolit Sekunder Kitasatospora setae dengan antiSMASH 8.0", en: "Secondary-Metabolite Genome Mining of Kitasatospora setae with antiSMASH 8.0" },
+      summary: { id: "Genom Kitasatospora setae KM-6054 dipindai untuk gugus gen biosintesis dan dikelompokkan menurut kemiripannya.",
+                 en: "The Kitasatospora setae KM-6054 genome scanned for biosynthetic gene clusters and grouped by similarity." },
+      description: { id: "**Konteks.** Genom lengkap Kitasatospora setae KM-6054 (**AP010968**).\n\n**Tujuan.** Memetakan gugus gen biosintesis metabolit sekunder (BGC).\n\n**Masalah.** Puluhan region, tidak semua mirip senyawa yang dikenal.\n\n**Solusi.** **46 region**: **6** kemiripan tinggi, **3** sedang, **4** rendah. Contoh tinggi: **bafilomycin B1**.\n\n**Metode.** antiSMASH 8.0 pada genom NCBI, lalu pengelompokan menurut ambang kemiripan (tinggi di atas 75%).\n\n**Keputusan.** Region **kemiripan tinggi** jadi prioritas untuk ditelusuri lebih lanjut.",
+                      en: "**Context.** Complete genome of Kitasatospora setae KM-6054 (**AP010968**).\n\n**Goal.** To map the biosynthetic gene clusters (BGCs) for secondary metabolites.\n\n**Problem.** Dozens of regions, not all resembling known compounds.\n\n**Solution.** **46 regions**: **6** high, **3** medium, **4** low similarity. A high-similarity example: **bafilomycin B1**.\n\n**Method.** antiSMASH 8.0 on the NCBI genome, then grouping by similarity thresholds (high above 75%).\n\n**Decision.** **High-similarity** regions are the priority for follow-up." },
+      highlights: [
+        { value: { id: "46", en: "46" }, label: { id: "Region terdeteksi", en: "Regions detected" } },
+        { value: { id: "6", en: "6" }, label: { id: "BGC kemiripan tinggi", en: "High-similarity BGCs" } },
+        { value: { id: "8.0", en: "8.0" }, label: { id: "Versi antiSMASH", en: "antiSMASH version" } }
+      ],
+      tech: ["antiSMASH 8.0", "NCBI", "Genom mining"],
+      gallery: [
+        { src: "Folders/assets/img/figures/antismash-overview.png", w: 1267, h: 578, wide: true,
+          alt: { id: "Ringkasan hasil antiSMASH 8.0 untuk Kitasatospora setae KM-6054 dengan daftar region dan jenisnya", en: "antiSMASH 8.0 overview for Kitasatospora setae KM-6054 listing regions and their types" },
+          caption: { id: "antiSMASH 8.0: daftar region genom", en: "antiSMASH 8.0: genome region list" } },
+        { src: "Folders/assets/img/figures/antismash-bafilomycin-b1.png", w: 1094, h: 600, wide: false,
+          alt: { id: "Struktur kimia bafilomycin B1", en: "Chemical structure of bafilomycin B1" },
+          caption: { id: "Bafilomycin B1, senyawa representatif (kemiripan tinggi)", en: "Bafilomycin B1, a representative compound (high similarity)" } }
+      ],
+      links: { repo: "https://github.com/Bimomus/Kitasatospora-setae-KM-6054-antiSMASH8" } },
 
     { id: "kidney-rnaseq", track: "programming", category: "bioinfo", year: 2025, cover: "Folders/assets/img/covers/rnaseq.svg",
       title: { id: "RNA-seq Fibrosis Ginjal dengan Bioconductor", en: "Kidney Fibrosis RNA-seq with Bioconductor" },
@@ -657,22 +744,26 @@ window.SITE = {
       ],
       tech: ["R", "Bioconductor", "DESeq2", "Benjamini–Hochberg"] },
 
-    { id: "nextflow-training", track: "programming", category: "bioinfo", year: 2025, cover: "Folders/assets/img/covers/nextflow.svg",
+    { id: "nextflow-training", track: "programming", category: "bioinfo", year: 2025, cover: "Folders/assets/img/covers/cover-nextflow-qc.png",
+      coverAlt: { id: "Tiga panel kontrol kualitas FastQC dari laporan MultiQC: kualitas basa, adapter, dan GC", en: "Three FastQC quality-control panels from the MultiQC report: base quality, adapter, and GC" },
       title: { id: "Pipeline RNA-seq dengan Nextflow (latihan nf-training)", en: "RNA-seq Pipeline with Nextflow (nf-training exercise)" },
       summary: { id: "Latihan Nextflow dari materi nf-training: indeks transkriptom, FastQC, kuantifikasi, dan laporan MultiQC.",
                  en: "A Nextflow exercise from the nf-training material: transcriptome index, FastQC, quantification, and a MultiQC report." },
-      description: { id: "Latihan dari materi nf-training untuk mempelajari Nextflow. Pipeline membaca pasangan berkas bacaan (read pairs), membuat indeks dari transkriptom, menjalankan FastQC dan kuantifikasi, lalu menggabungkan hasilnya dalam satu laporan MultiQC. Pada Juni 2025 saya juga menyelesaikan lokakarya Nextflow for Beginners (Bioinformatics and Biodiversity Conference) dan kelas Nextflow Fundamental. Ini latihan belajar dengan data contoh, bukan analisis penelitian.",
-                      en: "An exercise from the nf-training material for learning Nextflow. The pipeline reads read pairs, builds an index from the transcriptome, runs FastQC and quantification, then combines the results in a single MultiQC report. In June 2025 I also completed the Nextflow for Beginners workshop (Bioinformatics and Biodiversity Conference) and the Nextflow Fundamental course. This is a learning exercise on sample data, not a research analysis." },
+      description: { id: "**Konteks.** Latihan nf-training: pipeline RNA-seq kecil dengan Nextflow.\n\n**Tujuan.** Menjalankan RNA-seq sampai laporan kualitas (latihan, bukan penelitian).\n\n**Masalah.** Langkah manual sulit diulang dan dilacak.\n\n**Solusi.** Satu laporan MultiQC untuk 2 sampel (**2.937** read): Phred **30,3–39,1**, GC **45%**, Salmon memetakan **70,1%**. Adapter naik sampai **≈22%** di posisi 92.\n\n**Metode.** Nextflow: indeks transkriptom, FastQC, kuantifikasi Salmon, MultiQC.\n\n**Keputusan.** Data ini **perlu dipangkas** (trimming) sebelum analisis sungguhan.",
+                      en: "**Context.** nf-training exercise: a small RNA-seq pipeline in Nextflow.\n\n**Goal.** To run RNA-seq through to a quality report (an exercise, not research).\n\n**Problem.** Manual steps are hard to repeat and trace.\n\n**Solution.** One MultiQC report for 2 samples (**2,937** reads): Phred **30.3–39.1**, GC **45%**, Salmon mapped **70.1%**. Adapter rises to **≈22%** at position 92.\n\n**Method.** Nextflow: transcriptome index, FastQC, Salmon quantification, MultiQC.\n\n**Decision.** This data **needs trimming** before any real analysis." },
+      highlights: [
+        { value: { id: "2.937", en: "2,937" }, label: { id: "Read per sampel (2 sampel)", en: "Reads per sample (2 samples)" } },
+        { value: { id: "95–96%", en: "95–96%" }, label: { id: "Read dengan kualitas ≥ Q28", en: "Reads with quality ≥ Q28" } },
+        { value: { id: "≈22%", en: "≈22%" }, label: { id: "Adapter di posisi 92", en: "Adapter at position 92" } }
+      ],
+      gallery: [
+        { src: "Folders/assets/img/figures/nextflow-fastqc-qc.png", w: 1425, h: 505, wide: true,
+          alt: { id: "Tiga panel dari laporan FastQC: kualitas basa rata-rata per posisi untuk dua sampel di atas Q28, kandungan adapter yang naik sampai sekitar 22 persen di ujung read, dan distribusi GC dengan puncak di sekitar 43 persen",
+                 en: "Three panels from the FastQC report: mean base quality per position for two samples above Q28, adapter content rising to about 22 percent at the read ends, and a GC distribution peaking near 43 percent" },
+          caption: { id: "Kualitas basa, adapter, dan GC dari laporan MultiQC (gut_1 dan gut_2)", en: "Base quality, adapter content, and GC from the MultiQC report (gut_1 and gut_2)" } }
+      ],
       tech: ["Nextflow", "FastQC", "MultiQC", "RNA-seq quantification"],
       links: { repo: "https://github.com/Bimomus/Train_Nextflow" } },
-
-    { id: "house-price-ml", track: "programming", category: "data", year: 2025, cover: "Folders/assets/img/covers/houseprice.svg",
-      title: { id: "Prediksi Harga Rumah dengan Python", en: "House Price Prediction with Python" },
-      summary: { id: "Membersihkan data penjualan rumah dan memprediksi harga jual dengan random forest dan regresi linier.",
-                 en: "Cleaning house-sales data and predicting sale prices with random forest and linear regression." },
-      description: { id: "Proyek dari kursus Data Scientist with Python di DataCamp (Jul 2024 – Jan 2025). Dataset penjualan rumah dibersihkan (mencari nilai hilang) dan diagregasi, lalu dipakai untuk menerapkan machine learning dasar, yaitu random forest dan regresi linier, guna memprediksi harga jual rumah.",
-                      en: "A project from the Data Scientist with Python course on DataCamp (Jul 2024 – Jan 2025). A house-sales dataset was cleaned (finding missing values) and aggregated, then used to apply basic machine learning, namely random forest and linear regression, to predict house sale prices." },
-      tech: ["Python", "scikit-learn", "Random forest", "Linear regression"] },
 
     /* ---------- Wet lab ---------- */
     { id: "prostem-internship", track: "wetlab", category: "qc", year: 2026, cover: "Folders/assets/img/photos/prostem-biosafety-cabinet.jpg",
