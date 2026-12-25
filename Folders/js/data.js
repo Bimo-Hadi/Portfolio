@@ -17,8 +17,8 @@ window.SITE = {
       en: "Open for freelance projects and cell-molecular lab"
     },
     email: "bihape123@gmail.com",
-    phone: "+62 895-3834-72512",
-    whatsapp: "62895383472512",           // nomor WhatsApp tanpa tanda + atau spasi
+    phone: "",
+    whatsapp: "",           // nomor WhatsApp tanpa tanda + atau spasi
     birthday: "Prefer not to say",              // format YYYY-MM-DD
     location: { id: "Kota Bekasi, Indonesia", en: "Bekasi City, Indonesia" },
     social: [
