@@ -249,8 +249,6 @@ window.SITE = {
         { name: { id: "3 · Riset eksternal", en: "3 · External research" },
           brief: { id: "Kultur sel, kriopreservasi, dan dukungan ELISA, MTT, CCK-8, DAPI.",
                    en: "Cell culture, cryopreservation, and support for ELISA, MTT, CCK-8, DAPI." },
-          photo: { src: "Folders/assets/img/photos/rnd-biosafety-work.jpg", w: 1000, h: 625,
-                   alt: { id: "Tangan bersarung tangan bekerja dengan plate kultur di dalam biosafety cabinet", en: "Gloved hands working with culture plates inside a biosafety cabinet" } },
           points: [
             { id: "Kultur sel untuk layanan riset: thawing, seeding, panen, dan **kriopreservasi**.",
               en: "Cell culture for the research service: thawing, seeding, harvesting, and **cryopreservation**." },
@@ -260,8 +258,6 @@ window.SITE = {
         { name: { id: "4 · Product and Development", en: "4 · Product and Development" },
           brief: { id: "Diferensiasi sel.",
                    en: "Cell differentiation." },
-          photo: { src: "Folders/assets/img/photos/rnd-media-bottles.jpg", w: 487, h: 304,
-                   alt: { id: "Empat botol medium bertutup putih dengan label tulisan tangan", en: "Four media bottles with white caps and handwritten labels" } },
           points: [
             { id: "**Diferensiasi sel**: menumbuhkan sel dan mengamati hasilnya.",
               en: "**Cell differentiation**: growing the cells and observing the outcome." }
@@ -269,8 +265,6 @@ window.SITE = {
         { name: { id: "5 · Produksi", en: "5 · Production" },
           brief: { id: "Validasi media fill, TSA dan TSB untuk sterilitas medium, pelatihan personel.",
                    en: "Media fill validation, TSA and TSB for medium sterility, personnel training." },
-          photo: { src: "Folders/assets/img/photos/prod-media-fill.jpg", w: 899, h: 562,
-                   alt: { id: "Nampan stainless berisi barisan jarum suntik untuk validasi media fill", en: "A stainless steel tray holding rows of syringes for media fill validation" } },
           points: [
             { id: "Membantu validasi **media fill** dan **TSA/TSB** untuk sterilitas medium.",
               en: "Helped validate **media fill** and **TSA/TSB** for medium sterility." },
