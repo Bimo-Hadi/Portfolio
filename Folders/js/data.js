@@ -1350,8 +1350,8 @@ window.SITE = {
     "year": 2026,
     "cover": "Folders/assets/img/photos/fermentation-lb-broth.jpg",
     "coverAlt": {
-      "id": "Botol media LB broth berisi cairan kuning dengan label laboratorium: kategori Media tercentang dan kolom pembuat tertulis Group 4",
-      "en": "A bottle of yellow LB broth with a lab label: the Media category is ticked and the maker field reads Group 4"
+      "id": "Botol media LB broth berisi cairan kuning, tulisan pada label dikaburkan",
+      "en": "A bottle of yellow LB broth, the writing on the label is blurred"
     },
     "title": {
       "id": "Fermentasi E. coli (Bioproses Hulu)",
@@ -1391,12 +1391,12 @@ window.SITE = {
         "w": 780,
         "h": 1125,
         "alt": {
-          "id": "Botol media LB broth berwarna kuning dengan label laboratorium di bagian depan",
-          "en": "A bottle of yellow LB broth with a lab label on the front"
+          "id": "Botol media LB broth berwarna kuning, tulisan pada label dikaburkan",
+          "en": "A bottle of yellow LB broth, the writing on the label is blurred"
         },
         "caption": {
-          "id": "Botol media LB broth (kolom tanda tangan dikaburkan)",
-          "en": "LB broth medium bottle (signature field blurred)"
+          "id": "Botol media LB broth (label dikaburkan)",
+          "en": "LB broth medium bottle (label blurred)"
         }
       }
     ]
